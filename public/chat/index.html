@@ -650,7 +650,7 @@ body.viewas .sclose{top:calc(var(--sat) + var(--vb,30px) + 58px)}
  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;animation-delay:0s!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
  .skl::after{display:none}
 }
-</style></head><body>
+.dc-img img{position:absolute;left:-14%;top:-14%;width:128%;height:128%;max-width:none;pointer-events:none}.plate-vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}.shsearch{width:100%;box-sizing:border-box;margin:8px 0 4px;padding:11px 14px;border:1px solid var(--line);border-radius:12px;background:var(--input);color:var(--tx);font:inherit;font-size:15px;outline:none}.shmore{display:block;margin:16px auto 4px}</style></head><body>
 <div id="app"></div><div id="toast" role="status" aria-live="polite"></div>
 <script>
 "use strict";
@@ -1215,7 +1215,7 @@ function flairEl(x){if(!x)return null;const f=x.v.fx,el=h("span",{class:"flr flr
 const cosFlair=u=>flairEl(it(eqOf(u).flair));
 
 /* ---------- avatar decorations ---------- */
-function decoEl(x,size){if(!x)return null;const f=x.v.fx,el=h("span",{class:"dc dc-"+f,style:Object.assign({"--s":size+"px"},cvars(x)),"aria-hidden":"true"});
+function decoEl(x,size){if(!x)return null;const f=x.v.fx,el=h("span",{class:"dc dc-"+f,style:Object.assign({"--s":size+"px"},cvars(x)),"aria-hidden":"true"});if(f=="img"&&x.v.img){el.append(h("img",{src:ASSET+x.v.img,alt:"",loading:"lazy",decoding:"async"}));return el}
  const n={sparkle:3,flame:5,petals:5,orbit:1}[f]||0;for(let i=0;i<n;i++)el.append(h("i",{style:{"--i":i}}));
  if(f=="crown")el.innerHTML='<svg viewBox="0 0 48 32"><defs><linearGradient id="crg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3b0"/><stop offset=".45" stop-color="#ffd94d"/><stop offset="1" stop-color="#e79a12"/></linearGradient></defs><path d="M4 26L2 8l11 8L24 4l11 12 11-8-2 18z" fill="url(#crg)" stroke="#9a6206" stroke-width="1.6" stroke-linejoin="round"/><rect x="4" y="26" width="40" height="4" rx="2" fill="url(#crg)" stroke="#9a6206" stroke-width="1.4"/><circle cx="24" cy="19" r="3" fill="#ff5a7a" stroke="#9a6206" stroke-width="1.2"/><circle cx="11" cy="22" r="2.1" fill="#5ab8ff" stroke="#9a6206" stroke-width="1.1"/><circle cx="37" cy="22" r="2.1" fill="#5ab8ff" stroke="#9a6206" stroke-width="1.1"/><circle cx="2" cy="7" r="2.4" fill="#ffd94d" stroke="#9a6206" stroke-width="1.2"/><circle cx="24" cy="3.4" r="2.6" fill="#ffd94d" stroke="#9a6206" stroke-width="1.2"/><circle cx="46" cy="7" r="2.4" fill="#ffd94d" stroke="#9a6206" stroke-width="1.2"/></svg>';
  return el}
@@ -1332,14 +1332,14 @@ const fmtN=n=>Number(n||0).toLocaleString();
 const CAT_ORDER=["deco","plate","pfx","name_color","entrance","flair","name_font","theme","sound","stickers","react_fx"];
 const CAT_ICON={deco:"spark",name_color:"brush",name_font:"pen",entrance:"bolt",flair:"star",theme:"palette",sound:"bell",stickers:"smile",react_fx:"heart",plate:"layers",pfx:"wand"};
 const SLOT_NOTE={theme:"Only changes how Lumio Chat looks for you.",sound:"Plays for your mentions and DMs.",react_fx:"Plays when you react.",entrance:"Plays when someone opens your profile.",plate:"Shows behind your name in member lists.",pfx:"Floats over your profile card."};
-const shopUI={cat:"all"};
+const shopUI={cat:"all",q:"",n:60};const ASSET="https://assets.riseboosts.com/";
 const fmtWhen=ts=>new Date(ts).toLocaleDateString([],{month:"short",day:"numeric"})+", "+new Date(ts).toLocaleTimeString([],{hour:"numeric",minute:"2-digit"});
 function openShop(cat){closeFloating();if(cat)shopUI.cat=cat;let L=$("#shop");if(!L){L=h("div",{class:"shop",id:"shop",role:"dialog","aria-modal":"true","aria-label":"Shop"});document.body.append(L)}
  renderShop(true);loadShop().then(ok=>{if($("#shop"))renderShop();if(!ok)toast("Couldn't load the Shop. Check your connection.",true)})}
 function closeShop(){const L=$("#shop");if(!L)return;L.classList.add("out");setTimeout(()=>L.remove(),RM()?0:200);renderAll()}
 document.addEventListener("keydown",e=>{if(e.key=="Escape"&&$("#shop")&&!topLayer()&&!document.querySelector(".ctx,.pop,.picker")){e.stopImmediatePropagation();closeShop()}},true);
 let shopIO=null;
-function plateEl(x){return h("span",{class:"plate plate-"+x.v.fx,style:cvars(x)})}
+function plateEl(x){const el=h("span",{class:"plate plate-"+x.v.fx,style:cvars(x)});if(x.v.fx=="vid"&&x.v.img){const v=h("video",{src:ASSET+x.v.img,muted:"",loop:"",playsinline:"",preload:"none","aria-hidden":"true"});v.muted=true;el.append(v);setTimeout(()=>{if(el.isConnected&&!el.closest(".scard"))v.play().catch(()=>{})},0)}return el}
 function pfxEl(x){const P=h("span",{class:"pfx pfx-"+x.v.fx,style:cvars(x)});if(x.v.fx!="aurora"&&x.v.fx!="tree"){const n=x.v.fx=="snow"?26:(x.v.fx=="rain"||x.v.fx=="bubbles")?14:10;for(let i=0;i<n;i++){const d=h("i",null);if(x.v.fx=="snow"||x.v.fx=="bubbles"){const sz=x.v.fx=="snow"?2+Math.random()*3.5:11+Math.random()*6;d.style.width=sz+"px";d.style.height=sz+"px"}d.style.left=(Math.random()*96)+"%";d.style.animationDuration=(4.5+Math.random()*5)+"s";d.style.animationDelay=(-Math.random()*7)+"s";P.append(d)}}if(x.v.fx=="tree"){for(let i=0;i<10;i++){const d=h("i",null);d.style.width=(6+Math.random()*4)+"px";d.style.height=(9+Math.random()*4)+"px";d.style.left=(Math.random()*96)+"%";d.style.animationDuration=(5+Math.random()*4)+"s";d.style.animationDelay=(-Math.random()*7)+"s";P.append(d)}}return P}
 function shopNudge(){if(!SH.loaded&&!SH._tried){SH._tried=1;loadShop().then(ok=>{if(ok)renderAll();else SH._tried=0})}}
 let WISH=new Set();try{WISH=new Set(JSON.parse(localStorage.getItem("lc_wish")||"[]"))}catch(e){}
@@ -1384,18 +1384,22 @@ function renderShop(skeleton){const L=$("#shop");if(!L)return;const keep=L.query
   body.append(box)}
  // categories
  const chips=h("div",{class:"shcats",role:"tablist"});const cats=[["all","All",null],...CAT_ORDER.filter(k=>SH.cats[k]).map(k=>[k,SH.cats[k],CAT_ICON[k]]),["wish","Wishlist","heart"]];
- for(const [k,l,ic] of cats)chips.append(h("button",{class:shopUI.cat==k?"on":"",role:"tab","aria-selected":shopUI.cat==k?"true":"false",onclick:()=>{shopUI.cat=k;renderShop();$("#shop .shbody")?.scrollTo({top:0})}},ic?I(ic,16):null,l));
+ for(const [k,l,ic] of cats)chips.append(h("button",{class:shopUI.cat==k?"on":"",role:"tab","aria-selected":shopUI.cat==k?"true":"false",onclick:()=>{shopUI.cat=k;shopUI.n=60;renderShop();$("#shop .shbody")?.scrollTo({top:0})}},ic?I(ic,16):null,l));
  body.append(chips);
+ const srch=h("input",{class:"shsearch",type:"search",placeholder:"Search the shop",value:shopUI.q,"aria-label":"Search the shop"});srch.addEventListener("input",()=>{shopUI.q=srch.value.trim().toLowerCase();shopUI.n=60;const st=body.scrollTop;renderShop();const b2=$("#shop .shbody");if(b2)b2.scrollTop=st;const s2=$("#shop .shsearch");if(s2){s2.focus();s2.setSelectionRange(s2.value.length,s2.value.length)}});body.append(srch);
  const now=Date.now()+(SH.skew||0);const vis=SH.list.filter(x=>x.on||SH.owned[x.id]);
  const lim=SH.list.filter(x=>x.on&&(x.from||x.until)&&(!x.until||x.until>now));
  if(shopUI.cat=="all"&&lim.length){body.append(h("h3",{class:"shsec"},"Limited time"),h("div",{class:"sgrid"},lim.map(x=>card(x,now))))}
  if(shopUI.cat=="all"&&(SH.bundles||[]).length)add(body,[h("h3",{class:"shsec"},I("bag",18),"Bundles"),h("div",{class:"sgrid"},SH.bundles.map(b=>bundleCard(b)))]);
- const sel=shopUI.cat=="owned"?vis.filter(x=>SH.owned[x.id]):shopUI.cat=="wish"?SH.list.filter(x=>x.on&&WISH.has(x.id)):shopUI.cat=="all"?SH.list.filter(x=>x.on&&!lim.includes(x)):SH.list.filter(x=>x.on&&x.cat==shopUI.cat);
- if(shopUI.cat=="all"){for(const k of CAT_ORDER){const xs=sel.filter(x=>x.cat==k);if(!xs.length)continue;add(body,[h("h3",{class:"shsec"},I(CAT_ICON[k],18),SH.cats[k]),SLOT_NOTE[k]?h("p",{class:"shnote"},SLOT_NOTE[k]):null,h("div",{class:"sgrid"},xs.map(x=>card(x,now)))])}}
- if(shopUI.cat=="all"){const byCol={};for(const x of sel)if(x.col)(byCol[x.col]=byCol[x.col]||[]).push(x);for(const cid of Object.keys(byCol)){const C=(SH.cols||{})[cid];if(!C)continue;body.append(h("div",{class:"colban",style:{background:"linear-gradient(100deg,"+C.c[0]+","+C.c[1]+")"}},h("div",null,h("b",null,C.n),h("small",null,"Collection"))),h("div",{class:"sgrid"},byCol[cid].map(x=>card(x,now))))}}
- else{if(SLOT_NOTE[shopUI.cat])body.append(h("p",{class:"shnote"},SLOT_NOTE[shopUI.cat]));const wb=shopUI.cat=="wish"?(SH.bundles||[]).filter(b=>WISH.has(b.id)):[];if(wb.length)body.append(h("div",{class:"sgrid"},wb.map(b=>bundleCard(b))));body.append(sel.length?h("div",{class:"sgrid"},sel.map(x=>card(x,now))):wb.length?null:h("div",{class:"empty"},shopUI.cat=="owned"?"Nothing yet. Claim today's Orbs above and pick something you like.":shopUI.cat=="wish"?"Your wishlist is empty. Tap the heart on anything you like.":"Nothing here right now."))}
+ let sel=shopUI.cat=="owned"?vis.filter(x=>SH.owned[x.id]):shopUI.cat=="wish"?SH.list.filter(x=>x.on&&WISH.has(x.id)):shopUI.cat=="all"?SH.list.filter(x=>x.on&&!lim.includes(x)):SH.list.filter(x=>x.on&&x.cat==shopUI.cat);
+ if(shopUI.q)sel=sel.filter(x=>x.n.toLowerCase().includes(shopUI.q));
+ const grid=(xs)=>{const g=h("div",{class:"sgrid"},xs.slice(0,shopUI.n).map(x=>card(x,now)));if(xs.length>shopUI.n){const w=h("div",null,g,h("button",{class:"b sec shmore",onclick:()=>{shopUI.n+=120;renderShop()}},"Show more ("+(xs.length-shopUI.n)+" left)"));return w}return g};
+ if(shopUI.cat=="all"&&!shopUI.q){for(const k of CAT_ORDER){const xs=sel.filter(x=>x.cat==k);if(!xs.length)continue;add(body,[h("h3",{class:"shsec"},I(CAT_ICON[k],18),SH.cats[k]),SLOT_NOTE[k]?h("p",{class:"shnote"},SLOT_NOTE[k]):null,grid(xs)])}}
+ if(shopUI.cat=="all"&&shopUI.q){body.append(sel.length?grid(sel):h("div",{class:"empty"},"Nothing matches that search."))}
+ if(shopUI.cat=="all"&&!shopUI.q){const byCol={};for(const x of sel)if(x.col)(byCol[x.col]=byCol[x.col]||[]).push(x);for(const cid of Object.keys(byCol)){const C=(SH.cols||{})[cid];if(!C)continue;body.append(h("div",{class:"colban",style:{background:"linear-gradient(100deg,"+C.c[0]+","+C.c[1]+")"}},h("div",null,h("b",null,C.n),h("small",null,"Collection"))),h("div",{class:"sgrid"},byCol[cid].map(x=>card(x,now))))}}
+ else{if(SLOT_NOTE[shopUI.cat])body.append(h("p",{class:"shnote"},SLOT_NOTE[shopUI.cat]));const wb=shopUI.cat=="wish"?(SH.bundles||[]).filter(b=>WISH.has(b.id)):[];if(wb.length)body.append(h("div",{class:"sgrid"},wb.map(b=>bundleCard(b))));body.append(sel.length?grid(sel):wb.length?null:h("div",{class:"empty"},shopUI.cat=="owned"?"Nothing yet. Claim today's Orbs above and pick something you like.":shopUI.cat=="wish"?"Your wishlist is empty. Tap the heart on anything you like.":"Nothing here right now."))}
  body.scrollTop=keep;
- shopIO&&shopIO.disconnect();shopIO=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle("live",e.isIntersecting)),{root:body,rootMargin:"60px"});body.querySelectorAll(".scard").forEach(c=>shopIO.observe(c))}
+ shopIO&&shopIO.disconnect();shopIO=new IntersectionObserver(es=>es.forEach(e=>{e.target.classList.toggle("live",e.isIntersecting);e.target.querySelectorAll("video").forEach(v=>{if(e.isIntersecting){v.play().catch(()=>{})}else v.pause()})}),{root:body,rootMargin:"60px"});body.querySelectorAll(".scard").forEach(c=>shopIO.observe(c))}
 function card(x,now){const own=!!SH.owned[x.id],on=SH.eq[x.cat]==x.id,soon=x.from&&x.from>now,gone=x.until&&x.until<=now;
  const c=h("article",{class:"scard"+(on?" eqd":""),"data-id":x.id},preview(x),wishBtn(x.id),h("div",{class:"meta"},h("div",{class:"mrow"},h("b",null,x.n),x.cat=="stickers"?h("small",null,(x.v.s||[]).length+" stickers"):null),h("p",null,x.d),
   x.from||x.until?h("div",{class:"lim"},I("bolt",13),soon?"Available "+fmtWhen(x.from):x.until?(gone?"Ended":"Until "+fmtWhen(x.until)):""):null,

@@ -11,8 +11,9 @@ let SEEDED = false;
 export async function seedShop(db) {
   if (SEEDED) return;
   const now = Date.now();
-  await db.batch(SEED.map((it, i) => db.prepare("INSERT OR IGNORE INTO lc_items (id, cat, name, descr, price, data, active, pos, created_at, updated_at) VALUES (?1, ?2, ?3, ?4, ?5, ?6, 1, ?7, ?8, ?8)")
-    .bind(it.id, it.cat, it.name, it.desc, it.price, JSON.stringify(it.data), i, now)));
+  const stmts = SEED.map((it, i) => db.prepare("INSERT OR IGNORE INTO lc_items (id, cat, name, descr, price, data, active, pos, created_at, updated_at) VALUES (?1, ?2, ?3, ?4, ?5, ?6, 1, ?7, ?8, ?8)")
+    .bind(it.id, it.cat, it.name, it.desc, it.price, JSON.stringify(it.data), i, now));
+  for (let i = 0; i < stmts.length; i += 100) await db.batch(stmts.slice(i, i + 100));
   await retire(db, now);
   SEEDED = true;
 }

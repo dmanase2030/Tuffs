@@ -4,18 +4,21 @@
  * whitelisted preset id plus up to three hex colors — never from free-form
  * CSS, HTML or URLs — so an item can't inject anything into someone's screen. */
 
+import { DECO_ASSETS } from "./_assets_deco.js";
+import { PLATE_ASSETS } from "./_assets_plate.js";
+
 // slot = category id. "stickers" is owned-only (no equip slot).
 export const CATS = {
   name_color: { n: "Name Colors", fx: ["solid", "gradient", "shimmer", "glow", "rainbow"] },
   name_font: { n: "Name Fonts", fx: ["serif", "mono", "rounded", "condensed", "script", "wide", "pixel", "slab"] },
-  deco: { n: "Avatar Decorations", fx: ["ring", "dual", "orbit", "halo", "sparkle", "flame", "crown", "petals", "pulse", "dashed"] },
+  deco: { n: "Avatar Decorations", fx: ["ring", "dual", "orbit", "halo", "sparkle", "flame", "crown", "petals", "pulse", "dashed", "img"] },
   entrance: { n: "Profile Entrances", fx: ["rise", "zoom", "flip", "slide", "glitch", "burst", "drop", "spin"] },
   flair: { n: "Profile Flair", fx: ["eq", "pulse", "wave", "orbit", "spark", "comet"] },
   theme: { n: "Chat Themes", fx: ["midnight", "forest", "ember", "ocean", "paper", "rose", "slate", "mono", "dune"] },
   sound: { n: "Notification Sounds", fx: ["chime", "blip", "marimba", "pluck", "retro", "bell", "droplet", "soft"] },
   stickers: { n: "Sticker Packs", fx: ["pack"] },
   react_fx: { n: "Reaction Effects", fx: ["confetti", "hearts", "sparks", "ripple", "stars", "bubbles"] },
-  plate: { n: "Nameplates", fx: ["fin", "wave", "petals", "stars", "grid", "stripes", "glow", "fade", "dots", "pixel", "aurora", "lava", "shine", "twinkle"] },
+  plate: { n: "Nameplates", fx: ["fin", "wave", "petals", "stars", "grid", "stripes", "glow", "fade", "dots", "pixel", "aurora", "lava", "shine", "twinkle", "vid"] },
   pfx: { n: "Profile Effects", fx: ["petals", "rain", "sparks", "snow", "bubbles", "aurora", "pixel", "tree"] },
 };
 // The original sticker art lives in the app (SVG); packs reference these ids.
@@ -145,6 +148,9 @@ export const SEED = [
   S("pl_carbon", "plate", "Carbon", 300, "dots", ["#101014", "#3a3f4a"], "Dark carbon dots behind your name."),
   S("pl_candy", "plate", "Candy", 400, "stripes", ["#ff6f91", "#ffd36e"], "Candy stripes behind your name."),
   S("pl_forest", "plate", "Forest", 400, "fade", ["#0e2a1a", "#3ddc97"], "A deep forest fade behind your name."),
+  // Discord shop asset pack: 637 avatar decorations + 236 nameplates (files on assets.riseboosts.com)
+  ...DECO_ASSETS.map(([id, n, img]) => S(id, "deco", n, 600, "img", null, "Animated avatar decoration.", { img })),
+  ...PLATE_ASSETS.map(([id, n, img]) => S(id, "plate", n, 500, "vid", null, "Animated nameplate.", { img })),
 ];
 
 /* Bundles: themed sets sold together. The server prices a bundle from the parts the
@@ -165,6 +171,11 @@ export function cleanItemData(cat, data) {
     out.c = c.map(x => x.toLowerCase());
   }
   if (typeof d.col === "string" && COLS[d.col]) out.col = d.col;
+  if (d.fx === "img" || d.fx === "vid") {
+    // Asset-pack items: the file must be one of ours on the asset host, nothing else.
+    if (typeof d.img !== "string" || !/^(deco|plate)\/[A-Za-z0-9_'\-]+\.(webp|mp4)$/.test(d.img)) return "That item is missing its asset file.";
+    out.img = d.img;
+  }
   if (cat === "stickers") {
     const s = [...new Set((Array.isArray(d.s) ? d.s : []).map(String))].filter(x => STICKERS.includes(x)).slice(0, 16);
     if (!s.length) return "Pick at least one sticker for the pack.";
