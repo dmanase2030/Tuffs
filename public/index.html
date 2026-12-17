@@ -1547,4 +1547,142 @@ document.addEventListener('pointerdown',function(e){if(!st.cclick||e.pointerType
 window.applyCursor();
 }catch(e){}})();
 </script>
+<!-- Lumio home UI (welcome screen + game wall + pill dock). Append-only layer over the classic desktop; chevron in the dock returns to the classic view. -->
+<style>
+#lh{position:fixed;inset:0;z-index:5;display:none;overflow:hidden;color:#fff;background:radial-gradient(120% 90% at 78% 8%,#1d3a7a 0%,#12265c 34%,#0a173f 62%,#060f2c 100%);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body.lh-on #lh{display:block}
+body.lh-on #mb,body.lh-on #dock,body.lh-on #desk{display:none!important}
+body.lh-on .win.max{inset:0 0 calc(88px + env(safe-area-inset-bottom,0px)) 0!important}
+#lh .lh-waves{position:absolute;inset:0;width:100%;height:100%;opacity:.9}
+#lh .lh-vig{position:absolute;inset:0;background:radial-gradient(90% 80% at 50% 42%,transparent 55%,rgba(2,6,20,.55) 100%);pointer-events:none}
+#lh .lh-left{position:absolute;left:8%;top:50%;transform:translateY(-53%);width:min(440px,40vw);z-index:3}
+#lh .lh-eyebrow{font-size:15px;font-weight:700;color:rgba(255,255,255,.85);margin:0 0 2px}
+#lh .lh-name{font-size:clamp(54px,6.4vw,88px);font-weight:850;letter-spacing:-.03em;line-height:1.02;margin:0;text-shadow:0 4px 30px rgba(0,0,0,.45);overflow-wrap:anywhere}
+#lh .lh-sub{font-size:14px;color:rgba(220,232,255,.78);margin:10px 0 22px}
+#lh .lh-cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#lh .lh-card{appearance:none;border:1px solid rgba(255,255,255,.16);background:rgba(13,24,52,.42);backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);border-radius:14px;padding:14px 16px;text-align:left;color:#fff;cursor:pointer;font:inherit;transition:background .15s,border-color .15s,transform .15s}
+#lh .lh-card:hover,#lh .lh-card:focus-visible{background:rgba(38,62,120,.5);border-color:rgba(255,255,255,.34);transform:translateY(-1px);outline:none}
+#lh .lh-wide{grid-column:1/-1}
+#lh .lh-ic{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.18);margin-bottom:9px}
+#lh .lh-ic svg{width:18px;height:18px}
+#lh .lh-card b{display:block;font-size:14.5px;font-weight:750}
+#lh .lh-card small{display:block;font-size:11.5px;color:rgba(210,226,255,.66);margin-top:2px}
+#lh .lh-wall{position:absolute;right:-3.5%;top:-7%;width:45%;height:114%;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;transform:perspective(1150px) rotateY(-13deg) rotateZ(1.6deg);transform-origin:60% 50%;z-index:2}
+#lh .lh-col{display:flex;flex-direction:column;gap:14px}
+#lh .lh-col:nth-child(2){transform:translateY(-46px)}
+#lh .lh-col:nth-child(3){transform:translateY(18px)}
+#lh .lh-tile{position:relative;flex:none;aspect-ratio:.84;border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.14);padding:0;cursor:pointer;background:linear-gradient(160deg,#27448c,#101f4a);font:inherit;transition:transform .18s,border-color .18s}
+#lh .lh-tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.22) brightness(.72) contrast(1.05);transition:filter .2s}
+#lh .lh-tile::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,34,84,.12),rgba(6,14,40,.55))}
+#lh .lh-tile span{position:absolute;left:12px;bottom:10px;z-index:1;color:#fff;font-size:13.5px;font-weight:750;text-shadow:0 2px 10px rgba(0,0,0,.8);text-align:left}
+#lh .lh-tile:hover,#lh .lh-tile:focus-visible,#lh .lh-tile.on{transform:translateY(-4px) scale(1.015);border-color:rgba(255,255,255,.45);outline:none;z-index:2}
+#lh .lh-tile:hover img,#lh .lh-tile:focus-visible img,#lh .lh-tile.on img{filter:saturate(1) brightness(1)}
+#lh .lh-fade{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(90deg,transparent 52%,rgba(6,15,44,.28) 100%),linear-gradient(180deg,rgba(6,15,44,.5),transparent 14%,transparent 84%,rgba(4,10,32,.65))}
+#lh .lh-dock{position:absolute;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:4;display:flex;align-items:center;gap:2px;padding:7px 10px;border-radius:999px;background:rgba(4,7,15,.93);border:1px solid rgba(255,255,255,.14);box-shadow:0 16px 44px rgba(0,0,0,.55);max-width:calc(100% - 16px)}
+#lh .lh-dock button{appearance:none;border:0;background:transparent;color:#fff;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;cursor:pointer;padding:0;flex:none;transition:background .15s,transform .15s}
+#lh .lh-dock button:hover,#lh .lh-dock button:focus-visible{background:rgba(255,255,255,.14);transform:translateY(-2px);outline:none}
+#lh .lh-dock svg{width:21px;height:21px}
+#lh .lh-mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(140deg,#8b5cf6,#3b82f6 60%,#22d3ee);display:grid;place-items:center;color:#fff}
+#lh .lh-mark svg{width:19px;height:19px}
+#lh .lh-chev{border:1px solid rgba(255,255,255,.35)!important;width:34px!important;height:34px!important;margin-left:5px}
+#lh .lh-chev svg{width:16px;height:16px}
+#lhback{position:fixed;right:12px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:901;display:none;appearance:none;border:1px solid rgba(255,255,255,.22);background:rgba(6,10,22,.88);color:#fff;border-radius:999px;padding:9px 16px;font:600 13px system-ui,-apple-system,sans-serif;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+#lhback.show{display:block}
+@media(max-width:700px){
+#lh{overflow-y:auto;-webkit-overflow-scrolling:touch}
+#lh .lh-left{position:relative;left:auto;top:auto;transform:none;width:auto;padding:calc(40px + env(safe-area-inset-top,0px)) 20px 0}
+#lh .lh-name{font-size:52px}
+#lh .lh-wall{position:relative;right:auto;top:auto;width:auto;height:auto;margin:24px 16px calc(112px + env(safe-area-inset-bottom,0px));grid-template-columns:1fr 1fr;transform:none}
+#lh .lh-col:nth-child(3){display:none}
+#lh .lh-col:nth-child(2){transform:translateY(22px)}
+#lh .lh-fade{display:none}
+#lh .lh-dock{position:fixed;bottom:calc(10px + env(safe-area-inset-bottom,0px));padding:6px;gap:1px}
+#lh .lh-dock button{width:36px;height:36px}
+#lh .lh-chev{width:30px!important;height:30px!important;margin-left:3px}
+body.lh-on .win{inset:0 0 calc(88px + env(safe-area-inset-bottom,0px)) 0!important}
+}
+</style>
+<script>
+(function(){
+try{
+var I={
+pad:'<path d="M7.6 7h8.8a5 5 0 0 1 5 5.5l-.4 3.5a2.6 2.6 0 0 1-4.6 1.3L15 15.6H9l-1.4 1.7A2.6 2.6 0 0 1 3 16l-.4-3.5A5 5 0 0 1 7.6 7z"/><path d="M8 9.9v4M6 11.9h4"/><circle cx="15.6" cy="10.9" r=".8" fill="currentColor"/><circle cx="17.6" cy="12.9" r=".8" fill="currentColor"/>',
+globe:'<circle cx="12" cy="12" r="8.5"/><ellipse cx="12" cy="12" rx="3.6" ry="8.5"/><path d="M3.8 9h16.4M3.8 15h16.4"/>',
+chat:'<path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h8A2.5 2.5 0 0 1 17 6.5v5a2.5 2.5 0 0 1-2.5 2.5H9l-3.5 3v-3H4A2.5 2.5 0 0 1 4 11.5z"/><path d="M17 9h.5A2.5 2.5 0 0 1 20 11.5v5a2.5 2.5 0 0 1-2 2.45V21l-3-2.5h-3.5a2.5 2.5 0 0 1-2.3-1.5"/>',
+bag:'<path d="M5 8h14l-1.2 12a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"/>',
+spark:'<path d="M12 3.5l1.9 5.6 5.6 1.9-5.6 1.9L12 18.5l-1.9-5.6L4.5 11l5.6-1.9z"/>',
+search:'<circle cx="11" cy="11" r="7"/><path d="M20.5 20.5L16 16"/>',
+music:'<path d="M9 17.5V6.6l11-2.4v10.9M9 10l11-2.4"/><circle cx="6.5" cy="17.5" r="2.5"/><circle cx="17.5" cy="15.1" r="2.5"/>',
+user:'<circle cx="12" cy="8.5" r="3.8"/><path d="M4.6 20c.8-3.5 3.8-5.5 7.4-5.5s6.6 2 7.4 5.5"/>',
+gear:'<circle cx="12" cy="12" r="3"/><path d="M12 3.4l1.4 2.1 2.4-.7.8 2.4 2.4.8-.7 2.4 2.1 1.4-2.1 1.4.7 2.4-2.4.8-.8 2.4-2.4-.7L12 20.6l-1.4-2.1-2.4.7-.8-2.4-2.4-.8.7-2.4L3.4 12l2.1-1.4-.7-2.4 2.4-.8.8-2.4 2.4.7z"/>',
+chev:'<path d="M6 9.5l6 6 6-6"/>'};
+function svg(p){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>'}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+var waves='';for(var i=0;i<16;i++){var y=-60+i*62,a=54+((i*37)%70);waves+='<path d="M-120 '+y+' C 240 '+(y-a)+', 520 '+(y+a)+', 820 '+y+' S 1360 '+(y-a)+', 1660 '+y+'" fill="none" stroke="rgba(190,216,255,'+(i%3?0.34:0.6)+')" stroke-width="'+(i%3?1.4:2.4)+'"/>'}
+var GAMES=[
+{t:'1v1.LOL',img:'/images/thumbs/1v1lol.jpg'},{t:'Slope',img:'/images/thumbs/slope.jpg'},{t:'Drive Mad',img:'/images/thumbs/drive-mad.jpg'},
+{t:'Moto X3M',img:'/images/thumbs/moto-x3m.jpg'},{t:'Vex 5',img:'/images/thumbs/vex5.jpg'},{t:'Retro Bowl',img:'/images/thumbs/retro-bowl.jpg'},
+{t:'2048',img:'/images/thumbs/2048.jpg'},{t:'Bob the Robber 2',img:'/images/thumbs/bob-the-robber-2.png'},{t:'Vex 7',img:'/images/thumbs/vex7.jpeg'}];
+var cols=[[],[],[]];GAMES.forEach(function(g,i){cols[i%3].push({g:g,i:i})});
+var wall=cols.map(function(c){return '<div class="lh-col">'+c.map(function(x){return '<button type="button" class="lh-tile" data-game="'+x.i+'" aria-label="Play '+esc(x.g.t)+'"><img src="'+x.g.img+'" alt="" loading="lazy" onerror="this.remove()"><span>'+esc(x.g.t)+'</span></button>'}).join('')+'</div>'}).join('');
+function card(id,icon,title,sub,wide){return '<button type="button" class="lh-card'+(wide?' lh-wide':'')+'" data-open="'+id+'"><span class="lh-ic">'+svg(I[icon])+'</span><b>'+title+'</b><small>'+sub+'</small></button>'}
+function dockBtn(act,icon,label){return '<button type="button" data-dock="'+act+'" aria-label="'+label+'" title="'+label+'">'+svg(I[icon])+'</button>'}
+var root=document.createElement('div');root.id='lh';root.setAttribute('aria-label','Lumio home');
+root.innerHTML='<svg class="lh-waves" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true">'+waves+'</svg><div class="lh-vig"></div>'
++'<div class="lh-wall">'+wall+'</div><div class="lh-fade"></div>'
++'<div class="lh-left"><p class="lh-eyebrow">Welcome back,</p><h1 class="lh-name" id="lhname">Guest</h1><p class="lh-sub">Your games, browser, chat and shop — all in one place.</p>'
++'<div class="lh-cards">'+card('games','pad','Start Playing','Quick play the game catalog',1)
++card('browser','globe','Web Browser','Browse the web')
++card('chat','chat','Lumio Chat','Servers, DMs and friends')
++card('chat','bag','Shop','Orbs, decorations and nameplates')
++card('ai','spark','Lumio AI','Ask anything')
++'</div></div>'
++'<nav class="lh-dock" aria-label="Lumio dock"><button type="button" data-dock="home" aria-label="Home" title="Home"><span class="lh-mark">'+svg(I.spark)+'</span></button>'
++dockBtn('games','pad','Games')+dockBtn('browser','globe','Browser')+dockBtn('search','search','Search')
++dockBtn('music','music','Music')+dockBtn('chat','chat','Chat')+dockBtn('account','user','Account')
++dockBtn('settings','gear','Settings')
++'<button type="button" class="lh-chev" data-dock="classic" aria-label="Classic desktop" title="Classic desktop">'+svg(I.chev)+'</button></nav>';
+document.body.appendChild(root);
+var back=document.createElement('button');back.id='lhback';back.type='button';back.textContent='Home';document.body.appendChild(back);
+var classic=false;try{classic=localStorage.getItem('lumio_home_view')==='classic'}catch(e){}
+function setClassic(v){classic=v;try{localStorage.setItem('lumio_home_view',v?'classic':'home')}catch(e){}sync()}
+function sync(){
+ var lock=document.getElementById('lock');
+ var unlocked=!!(lock&&lock.classList.contains('off')&&document.documentElement.classList.contains('pin-ok')&&typeof AUTH!=='undefined'&&AUTH.mode!=='out');
+ document.body.classList.toggle('lh-on',unlocked&&!classic);
+ back.classList.toggle('show',unlocked&&classic);
+ var n=document.getElementById('lhname');if(n)n.textContent=(typeof AUTH!=='undefined'&&AUTH.name)?AUTH.name:'Guest';
+}
+back.onclick=function(){setClassic(false)};
+root.addEventListener('click',function(e){
+ var t=e.target.closest('[data-open],[data-dock],[data-game]');if(!t)return;
+ if(t.hasAttribute('data-open')){if(typeof open==='function')open(t.getAttribute('data-open'));return}
+ if(t.hasAttribute('data-game')){
+   root.querySelectorAll('.lh-tile.on').forEach(function(x){x.classList.remove('on')});t.classList.add('on');
+   var g=GAMES[+t.getAttribute('data-game')];
+   if(g&&g.entry&&typeof playGame==='function'){try{playGame(g.entry);return}catch(err){}}
+   if(typeof open==='function')open('games');return;
+ }
+ var a=t.getAttribute('data-dock');
+ if(a==='classic'){setClassic(true);return}
+ if(a==='home'){root.scrollTop=0;sync();return}
+ if(a==='search'){if(typeof spOpen==='function')spOpen();return}
+ if(typeof open==='function')open(a);
+});
+if(typeof loadCatalog==='function'){
+ loadCatalog().then(function(list){
+  var norm=function(s){return String(s||'').toLowerCase().replace(/[^a-z0-9]/g,'')};
+  GAMES.forEach(function(g){var n=norm(g.t);g.entry=(list||[]).find(function(x){return norm(x.title)===n})||(list||[]).find(function(x){return norm(x.title).indexOf(n)===0})||null});
+ }).catch(function(){});
+}
+if(typeof paintUser==='function'){var _pu=paintUser;paintUser=function(){_pu();sync()}}
+var lockEl=document.getElementById('lock');
+if(window.MutationObserver){
+ if(lockEl)new MutationObserver(sync).observe(lockEl,{attributes:true,attributeFilter:['class']});
+ new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
+}
+sync();
+}catch(e){if(window.console)console.warn('Lumio home UI skipped',e)}
+})();
+</script>
 </body></html>
