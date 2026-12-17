@@ -1547,11 +1547,11 @@ document.addEventListener('pointerdown',function(e){if(!st.cclick||e.pointerType
 window.applyCursor();
 }catch(e){}})();
 </script>
-<!-- Lumio home UI (welcome screen + game wall + pill dock). Append-only layer over the classic desktop; chevron in the dock returns to the classic view. -->
+<!-- Lumio home UI (welcome screen + game wall + pill dock). The only home view; the classic desktop view was removed 2026-12-17. -->
 <style>
 #lh{position:fixed;inset:0;z-index:5;display:none;overflow:hidden;color:#fff;background:radial-gradient(120% 90% at 78% 8%,#1d3a7a 0%,#12265c 34%,#0a173f 62%,#060f2c 100%);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 body.lh-on #lh{display:block}
-body.lh-on #mb,body.lh-on #dock,body.lh-on #desk{display:none!important}
+body.lh-on #mb,body.lh-on #dock,body.lh-on #desk,body.lh-on #dh,body.lh-on #dz{display:none!important}
 body.lh-on .win.max{inset:0 0 calc(88px + env(safe-area-inset-bottom,0px)) 0!important}
 #lh .lh-waves{position:absolute;inset:0;width:100%;height:100%;opacity:.9}
 #lh .lh-vig{position:absolute;inset:0;background:radial-gradient(90% 80% at 50% 42%,transparent 55%,rgba(2,6,20,.55) 100%);pointer-events:none}
@@ -1584,10 +1584,6 @@ body.lh-on .win.max{inset:0 0 calc(88px + env(safe-area-inset-bottom,0px)) 0!imp
 #lh .lh-dock svg{width:21px;height:21px}
 #lh .lh-mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(140deg,#8b5cf6,#3b82f6 60%,#22d3ee);display:grid;place-items:center;color:#fff}
 #lh .lh-mark svg{width:19px;height:19px}
-#lh .lh-chev{border:1px solid rgba(255,255,255,.35)!important;width:34px!important;height:34px!important;margin-left:5px}
-#lh .lh-chev svg{width:16px;height:16px}
-#lhback{position:fixed;right:12px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:901;display:none;appearance:none;border:1px solid rgba(255,255,255,.22);background:rgba(6,10,22,.88);color:#fff;border-radius:999px;padding:9px 16px;font:600 13px system-ui,-apple-system,sans-serif;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.45)}
-#lhback.show{display:block}
 @media(max-width:700px){
 #lh{overflow-y:auto;-webkit-overflow-scrolling:touch}
 #lh .lh-left{position:relative;left:auto;top:auto;transform:none;width:auto;padding:calc(40px + env(safe-area-inset-top,0px)) 20px 0}
@@ -1598,7 +1594,6 @@ body.lh-on .win.max{inset:0 0 calc(88px + env(safe-area-inset-bottom,0px)) 0!imp
 #lh .lh-fade{display:none}
 #lh .lh-dock{position:fixed;bottom:calc(10px + env(safe-area-inset-bottom,0px));padding:6px;gap:1px}
 #lh .lh-dock button{width:36px;height:36px}
-#lh .lh-chev{width:30px!important;height:30px!important;margin-left:3px}
 body.lh-on .win{inset:0 0 calc(88px + env(safe-area-inset-bottom,0px)) 0!important}
 }
 </style>
@@ -1615,7 +1610,7 @@ search:'<circle cx="11" cy="11" r="7"/><path d="M20.5 20.5L16 16"/>',
 music:'<path d="M9 17.5V6.6l11-2.4v10.9M9 10l11-2.4"/><circle cx="6.5" cy="17.5" r="2.5"/><circle cx="17.5" cy="15.1" r="2.5"/>',
 user:'<circle cx="12" cy="8.5" r="3.8"/><path d="M4.6 20c.8-3.5 3.8-5.5 7.4-5.5s6.6 2 7.4 5.5"/>',
 gear:'<circle cx="12" cy="12" r="3"/><path d="M12 3.4l1.4 2.1 2.4-.7.8 2.4 2.4.8-.7 2.4 2.1 1.4-2.1 1.4.7 2.4-2.4.8-.8 2.4-2.4-.7L12 20.6l-1.4-2.1-2.4.7-.8-2.4-2.4-.8.7-2.4L3.4 12l2.1-1.4-.7-2.4 2.4-.8.8-2.4 2.4.7z"/>',
-chev:'<path d="M6 9.5l6 6 6-6"/>'};
+};
 function svg(p){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>'}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 var waves='';for(var i=0;i<16;i++){var y=-60+i*62,a=54+((i*37)%70);waves+='<path d="M-120 '+y+' C 240 '+(y-a)+', 520 '+(y+a)+', 820 '+y+' S 1360 '+(y-a)+', 1660 '+y+'" fill="none" stroke="rgba(190,216,255,'+(i%3?0.34:0.6)+')" stroke-width="'+(i%3?1.4:2.4)+'"/>'}
@@ -1641,19 +1636,15 @@ root.innerHTML='<svg class="lh-waves" viewBox="0 0 1440 900" preserveAspectRatio
 +dockBtn('games','pad','Games')+dockBtn('browser','globe','Browser')+dockBtn('search','search','Search')
 +dockBtn('music','music','Music')+dockBtn('chat','chat','Chat')+dockBtn('account','user','Account')
 +dockBtn('settings','gear','Settings')
-+'<button type="button" class="lh-chev" data-dock="classic" aria-label="Classic desktop" title="Classic desktop">'+svg(I.chev)+'</button></nav>';
++'</nav>';
 document.body.appendChild(root);
-var back=document.createElement('button');back.id='lhback';back.type='button';back.textContent='Home';document.body.appendChild(back);
-var classic=false;try{classic=localStorage.getItem('lumio_home_view')==='classic'}catch(e){}
-function setClassic(v){classic=v;try{localStorage.setItem('lumio_home_view',v?'classic':'home')}catch(e){}sync()}
+try{localStorage.removeItem('lumio_home_view')}catch(e){}
 function sync(){
  var lock=document.getElementById('lock');
  var unlocked=!!(lock&&lock.classList.contains('off')&&document.documentElement.classList.contains('pin-ok')&&typeof AUTH!=='undefined'&&AUTH.mode!=='out');
- document.body.classList.toggle('lh-on',unlocked&&!classic);
- back.classList.toggle('show',unlocked&&classic);
+ document.body.classList.toggle('lh-on',unlocked);
  var n=document.getElementById('lhname');if(n)n.textContent=(typeof AUTH!=='undefined'&&AUTH.name)?AUTH.name:'Guest';
 }
-back.onclick=function(){setClassic(false)};
 root.addEventListener('click',function(e){
  var t=e.target.closest('[data-open],[data-dock],[data-game]');if(!t)return;
  if(t.hasAttribute('data-open')){if(typeof open==='function')open(t.getAttribute('data-open'));return}
@@ -1664,7 +1655,6 @@ root.addEventListener('click',function(e){
    if(typeof open==='function')open('games');return;
  }
  var a=t.getAttribute('data-dock');
- if(a==='classic'){setClassic(true);return}
  if(a==='home'){root.scrollTop=0;sync();return}
  if(a==='search'){if(typeof spOpen==='function')spOpen();return}
  if(typeof open==='function')open(a);
