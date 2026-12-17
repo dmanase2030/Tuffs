@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
-<meta name="theme-color" content="#1d1e23">
+<meta name="theme-color" content="#060f2c">
 <title>Lumio Chat</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Crect width=%2224%22 height=%2224%22 rx=%227%22 fill=%22%23f0a040%22/%3E%3Cpath d=%22M12 4c.4 3.4 1.8 5.4 7.5 8-5.7 2.6-7.1 4.6-7.5 8-.4-3.4-1.8-5.4-7.5-8 5.7-2.6 7.1-4.6 7.5-8z%22 fill=%22%231a1206%22/%3E%3C/svg%3E">
 <style>
@@ -650,7 +650,13 @@ body.viewas .sclose{top:calc(var(--sat) + var(--vb,30px) + 58px)}
  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;animation-delay:0s!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
  .skl::after{display:none}
 }
-.dc-img img{position:absolute;left:-14%;top:-14%;width:128%;height:128%;max-width:none;pointer-events:none}.plate-vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}.shsearch{width:100%;box-sizing:border-box;margin:8px 0 4px;padding:11px 14px;border:1px solid var(--line);border-radius:12px;background:var(--input);color:var(--tx);font:inherit;font-size:15px;outline:none}.shmore{display:block;margin:16px auto 4px}</style></head><body>
+.dc-img img{position:absolute;left:-14%;top:-14%;width:128%;height:128%;max-width:none;pointer-events:none}.plate-vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}.shsearch{width:100%;box-sizing:border-box;margin:8px 0 4px;padding:11px 14px;border:1px solid var(--line);border-radius:12px;background:var(--input);color:var(--tx);font:inherit;font-size:15px;outline:none}.shmore{display:block;margin:16px auto 4px}/* Lumio redesign: navy glass theme match */
+:root,:root[data-theme=dark],:root[data-theme=light]{--rail:#07122e;--side:rgba(10,22,52,.94);--main:#0a183c;--float:#0d1f4d;--input:rgba(255,255,255,.09);--hov:rgba(255,255,255,.06);--sel:rgba(255,255,255,.11);--tx:#eef3ff;--hd:#ffffff;--mu:#a9bce0;--fa:#7f93b8;--line:rgba(255,255,255,.12);--ac:#6d7cff;--ac2:#8b5cf6;--on:#ffffff;--act:#b9c6ff;--acs:rgba(109,124,255,.18);--men:rgba(109,124,255,.14);--menl:#8fa6ff;--sh:0 18px 50px rgba(0,0,0,.55)}
+html,body{background:radial-gradient(120% 90% at 85% 0%,#1d3a7a 0%,#12265c 36%,#0a173f 64%,#060f2c 100%)!important;color:var(--tx)}
+button,input,textarea,select{border-radius:12px}
+input,textarea,select{background:var(--input);border:1px solid var(--line);color:var(--tx);min-height:44px}
+:focus-visible{outline:2px solid #93b7ff;outline-offset:2px}
+</style></head><body>
 <div id="app"></div><div id="toast" role="status" aria-live="polite"></div>
 <script>
 "use strict";
@@ -1672,7 +1678,7 @@ const SECT={server:{
  bans(c){const s=S(ui.set.sid);c.append(h("h2",null,"Server Ban List — "+s.bans.length));if(!s.bans.length)c.append(h("div",{class:"empty"},"No bans. Members you ban show up here."));
   for(const b of s.bans)c.append(h("div",{class:"row"},avatar(b.uid,36),h("div",{class:"grow"},h("b",null,U(b.uid).name),h("small",null,(b.reason?"Reason: "+b.reason:"No reason given")+" · by "+U(b.by).name+" · "+fmtDate(b.ts))),h("button",{class:"b sm sec",onclick:()=>{if(Act.unban(s.id,b.uid)){renderSettings();toast("Ban revoked for "+U(b.uid).name)}}},"Revoke Ban")))},
  reports(c){const s=S(ui.set.sid);const box=h("div",null,h("div",{class:"empty"},"Loading reports…"));c.append(h("h2",null,"Reports"),h("p",{style:"color:var(--mu);margin:-8px 0 12px;font-size:14px"},"Messages members reported"+(s.set.automod?", and ones AI auto-moderation flagged":"")+". Remove the message or dismiss the report."),box);
-  api("reports?sid="+encodeURIComponent(s.id)).then(d=>{mergeUsers(d.users);clear(box);if(!d.reports.length){box.append(h("div",{class:"empty"},"No open reports. 🎉"));return}
+  api("reports?sid="+encodeURIComponent(s.id)).then(d=>{mergeUsers(d.users);clear(box);if(!d.reports.length){box.append(h("div",{class:"empty"},"No open reports."));return}
    for(const r of d.reports)box.append(h("div",{class:"row",style:"align-items:flex-start","data-rid":r.id},avatar(r.author,32),h("div",{class:"grow"},h("b",null,U(r.author).name,h("span",{style:"font-weight:400;color:var(--mu)"}," in #"+(r.chan||"?"))),h("div",{class:"txt",style:"margin:4px 0;max-height:90px;overflow:hidden"},r.text||"(image)"),h("small",null,(r.ai?"Flagged by AI auto-moderation":"Reported by "+U(r.by).name)+" · "+r.reason+" · "+fmtFull(r.ts))),
     h("div",{style:"display:flex;flex-direction:column;gap:6px"},h("button",{class:"b sm dng",onclick:()=>resolveReport(r,true)},"Remove"),h("button",{class:"b sm sec",onclick:()=>resolveReport(r,false)},"Dismiss"))))}).catch(e=>{clear(box);box.append(h("div",{class:"empty"},e.message))})},
  audit(c){const s=S(ui.set.sid);c.append(h("h2",null,"Audit Log"));const a=[...s.audit].reverse();if(!a.length)c.append(h("div",{class:"empty"},"Nothing has happened in this server yet."));
