@@ -2145,4 +2145,902 @@ addEventListener('hashchange',function(){
 }catch(e){if(window.console)console.warn('Lumio redesign layer skipped',e)}})();
 </script>
 
+<!-- Lumio dashboard redesign 2026-12-18: Larpz-style shell for games, pink accent. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ld-bg:#0e1120;--ld-surface:#151929;--ld-surface2:#1d2236;--ld-input:#101322;
+  --ld-text:#e8eaf4;--ld-muted:#9097b5;--ld-faint:#646b8c;
+  --ld-border:rgba(150,160,220,.13);--ld-border2:rgba(150,160,220,.24);
+  --ld-hover:rgba(150,160,220,.08);--ld-line:rgba(150,160,220,.16);
+  --ld-accent:#ff6fb5;--ld-accent-soft:rgba(255,111,181,.15);--ld-accent-ink:#2a0c1c;
+  --ld-pink:#ff6fb5;--ld-danger:#ff7a9c;--ld-danger-soft:rgba(255,122,156,.12);
+  --ld-sb:248px;--ld-cover-b:1;
+  --ld-sans:"Figtree",ui-sans-serif,system-ui,-apple-system,sans-serif;
+  --a:var(--ld-accent);
+  --lx-navy:var(--ld-bg);--lx-panel:var(--ld-surface);--lx-panel2:var(--ld-surface2);
+  --lx-line:var(--ld-line);--lx-tx:var(--ld-text);--lx-mu:var(--ld-muted);
+  --lx-grad:var(--ld-accent);
+}
+html[data-theme="light"]{
+  --ld-bg:#f3f4fa;--ld-surface:#ffffff;--ld-surface2:#e8eaf5;--ld-input:#ffffff;
+  --ld-text:#171a30;--ld-muted:#5a6086;--ld-faint:#868bab;
+  --ld-border:rgba(30,40,120,.1);--ld-border2:rgba(30,40,120,.2);
+  --ld-hover:rgba(30,40,120,.06);--ld-line:rgba(30,40,120,.14);
+  --ld-accent:#c2186b;--ld-accent-soft:rgba(194,24,107,.12);--ld-accent-ink:#ffffff;
+  --ld-pink:#c2186b;--ld-danger:#c2183f;--ld-danger-soft:rgba(194,24,63,.1);
+}
+html,body{background:var(--ld-bg)!important;color:var(--ld-text);font-family:var(--ld-sans)}
+#lh{display:none!important}
+::selection{background:var(--ld-accent);color:var(--ld-accent-ink)}
+#ldShell *{box-sizing:border-box}
+#ldShell button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:36px}
+#ldShell input{font:inherit}
+#ldShell a{color:var(--ld-accent);text-decoration:none}
+#ldShell svg.i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#ldShell :focus-visible,.win.lx-page :focus-visible{outline:2px solid var(--ld-accent);outline-offset:2px}
+
+/* sidebar */
+#ldShell .ld-sb{position:fixed;inset:0 auto 0 0;width:var(--ld-sb);z-index:40;display:flex;flex-direction:column;gap:4px;
+  padding:0 12px 16px;background:var(--ld-surface);border-right:1px solid var(--ld-border);overflow-y:auto;scrollbar-width:none}
+#ldShell .ld-sb::-webkit-scrollbar{display:none}
+#ldShell .ld-logo{height:64px;flex:none;display:flex;align-items:center;padding:0 12px;font:700 20px var(--ld-sans);letter-spacing:-.02em;color:var(--ld-text)}
+#ldShell .ld-logo b{color:var(--ld-pink);font-weight:700}
+#ldShell .ld-logo .ld-close{display:none;margin-left:auto;width:36px;height:36px;place-items:center;border-radius:10px;color:var(--ld-muted)}
+#ldShell .ld-psel{display:flex;align-items:center;gap:11px;padding:9px 12px;margin-bottom:10px;border:1px solid var(--ld-border);border-radius:14px;background:var(--ld-bg);text-align:left;width:100%}
+#ldShell .ld-psel:hover{border-color:var(--ld-border2)}
+#ldShell .ld-av{width:32px;height:32px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--ld-accent-soft);color:var(--ld-accent);font:700 13px var(--ld-sans)}
+#ldShell .ld-psel .t,#ldShell .ld-me .t{flex:1;min-width:0;line-height:1.25}
+#ldShell .ld-psel small,#ldShell .ld-me small{display:block;font-size:12px;color:var(--ld-muted)}
+#ldShell .ld-psel .n,#ldShell .ld-me .n{display:block;font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ld-text)}
+#ldShell .ld-psel svg.i{width:14px;height:14px;color:var(--ld-faint)}
+#ldShell .ld-nav{display:flex;flex-direction:column;gap:2px}
+#ldShell .ld-nav button{height:38px;display:flex;align-items:center;gap:11px;padding:0 12px;border-radius:10px;color:var(--ld-muted);font-size:14.5px;font-weight:500;text-align:left;transition:background .15s,color .15s}
+#ldShell .ld-nav button:hover{background:var(--ld-hover);color:var(--ld-text)}
+#ldShell .ld-nav button.on{background:var(--ld-accent-soft);color:var(--ld-text)}
+#ldShell .ld-nav button.on svg.i:first-child{color:var(--ld-accent)}
+#ldShell .ld-nav .chev{margin-left:auto;width:14px;height:14px;opacity:.5}
+#ldShell .ld-nav .badge{margin-left:auto;font-size:11px;font-weight:600;color:var(--ld-pink);border:1px solid var(--ld-accent-soft);border-radius:999px;padding:0 7px;line-height:18px}
+#ldShell .ld-grp{margin:18px 12px 5px;font-size:12.5px;font-weight:600;color:var(--ld-faint)}
+#ldShell .ld-sb-bottom{margin-top:auto;padding-top:18px;display:flex;flex-direction:column;gap:8px}
+#ldShell .ld-row2{display:flex;gap:8px}
+#ldShell .ld-pill{display:flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 12px;border:1px solid var(--ld-border);border-radius:10px;font-size:14px;font-weight:500;color:var(--ld-text)}
+#ldShell .ld-pill:hover{background:var(--ld-hover)}
+#ldShell .ld-pill svg.i{width:16px;height:16px}
+#ldShell .ld-row2 .ld-pill:first-child{flex:1}
+#ldShell .ld-pill.sq{width:40px;padding:0;flex:none}
+#ldShell .ld-me{display:flex;align-items:center;gap:11px;min-height:54px;padding:8px 8px 8px 12px;border:1px solid var(--ld-border);border-radius:14px}
+#ldShell .ld-me .ld-signin{height:36px;padding:0 13px;border-radius:10px;background:var(--ld-accent);color:var(--ld-accent-ink);font-size:13.5px;font-weight:700}
+#ldShell .ld-me .ld-signout{height:36px;padding:0 10px;border-radius:10px;color:var(--ld-muted);font-size:13px;font-weight:600}
+#ldShell .ld-me .ld-signout:hover{background:var(--ld-hover);color:var(--ld-text)}
+#ldShell .ld-scrim{display:none}
+
+/* main panel */
+#ldShell .ld-panel{margin-left:var(--ld-sb);min-height:100vh;padding:0 36px 90px;background:var(--ld-bg)}
+#ldShell .ld-wrap{max-width:1080px;margin:0 auto}
+#ldShell .ld-top{position:sticky;top:0;z-index:20;height:64px;display:flex;align-items:center;gap:14px;background:var(--ld-bg);border-bottom:1px solid var(--ld-border)}
+#ldShell .ld-menu{display:none;width:38px;height:38px;place-items:center;border:1px solid var(--ld-border);border-radius:11px;color:var(--ld-text)}
+#ldShell .ld-crumb{display:flex;align-items:center;gap:8px;color:var(--ld-muted);font-size:14px;white-space:nowrap}
+#ldShell .ld-crumb b{color:var(--ld-text);font-weight:600}
+#ldShell .ld-crumb svg.i{width:12px;height:12px}
+#ldShell .ld-top .r{margin-left:auto;display:flex;gap:8px;align-items:center}
+#ldShell .ld-search{display:flex;align-items:center;gap:8px;height:38px;width:230px;padding:0 12px;background:var(--ld-input);border:1px solid var(--ld-border);border-radius:10px;color:var(--ld-faint)}
+#ldShell .ld-search:focus-within{border-color:var(--ld-accent);color:var(--ld-muted)}
+#ldShell .ld-search svg.i{width:16px;height:16px}
+#ldShell .ld-search input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--ld-text);font-size:14px;min-height:32px;padding:0}
+#ldShell .ld-search input::placeholder{color:var(--ld-faint)}
+#ldShell .ld-search kbd{font-size:11px;border:1px solid var(--ld-border2);border-radius:6px;padding:0 5px;line-height:18px;color:var(--ld-muted)}
+#ldShell .ld-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:38px;padding:0 15px;border:1px solid var(--ld-border2);border-radius:10px;font-size:14px;font-weight:600;background:var(--ld-surface);color:var(--ld-text)}
+#ldShell .ld-btn:hover{background:var(--ld-surface2)}
+#ldShell .ld-btn svg.i{width:16px;height:16px}
+#ldShell .ld-btn.p{background:var(--ld-accent);border-color:var(--ld-accent);color:var(--ld-accent-ink)}
+#ldShell .ld-btn.p:hover{filter:brightness(1.08)}
+#ldShell .ld-btn.sm{height:36px;padding:0 13px;font-size:13.5px}
+#ldShell .ld-btn.danger{color:var(--ld-danger);border-color:var(--ld-border)}
+#ldShell .ld-btn.danger:hover{background:var(--ld-danger-soft)}
+#ldShell .ld-screen{display:none}
+#ldShell .ld-screen.on{display:block}
+#ldShell .ld-ph{margin:26px 0 22px;display:flex;align-items:flex-end;gap:16px}
+#ldShell .ld-ph>div{flex:1;min-width:0}
+#ldShell .ld-ph h1{font-size:28px;line-height:1.12;font-weight:700;letter-spacing:-.02em;margin:0;color:var(--ld-text)}
+#ldShell .ld-ph p{color:var(--ld-muted);margin-top:5px;font-size:14.5px}
+#ldShell .ld-stack{display:flex;flex-direction:column;gap:16px}
+#ldShell .ld-card{background:var(--ld-surface);border:1px solid var(--ld-line);border-radius:14px;padding:20px}
+#ldShell .ld-ch{display:flex;align-items:flex-start;gap:12px;margin-bottom:16px}
+#ldShell .ld-ch>div{flex:1;min-width:0}
+#ldShell .ld-ch h3{font-size:16px;font-weight:700;letter-spacing:-.01em;margin:0;color:var(--ld-text)}
+#ldShell .ld-ch p{color:var(--ld-muted);font-size:13.5px;margin-top:2px}
+#ldShell .ld-linkbtn{color:var(--ld-accent);font-size:13.5px;font-weight:600;display:inline-flex;align-items:center;gap:4px;padding:0 6px;border-radius:8px}
+#ldShell .ld-linkbtn:hover{text-decoration:underline}
+#ldShell .ld-linkbtn svg.i{width:14px;height:14px}
+
+/* stats strip */
+#ldShell .ld-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--ld-line);border:1px solid var(--ld-line);border-radius:14px;overflow:hidden}
+#ldShell .ld-stat{background:var(--ld-surface);padding:20px 22px}
+#ldShell .ld-stat .lb{display:flex;align-items:center;gap:7px;color:var(--ld-muted);font-size:13px;font-weight:500}
+#ldShell .ld-stat .lb svg.i{width:15px;height:15px;color:var(--ld-faint)}
+#ldShell .ld-stat .v{font-size:30px;font-weight:700;line-height:1;margin-top:13px;font-variant-numeric:tabular-nums;letter-spacing:-.02em;color:var(--ld-text)}
+#ldShell .ld-stat .s{font-size:12.5px;color:var(--ld-faint);margin-top:8px}
+#ldShell .ld-stat .s button{color:var(--ld-accent);font-size:12.5px;font-weight:600;min-height:20px;padding:0}
+
+/* featured + quick */
+#ldShell .ld-duo{display:grid;grid-template-columns:1.25fr 1fr;gap:16px;align-items:stretch}
+#ldShell .ld-featured{padding:12px;display:flex;gap:18px}
+#ldShell .ld-featured .cover{width:46%;flex:none;border-radius:10px;overflow:hidden;background:var(--ld-surface2);min-height:190px;display:grid;place-items:center;position:relative}
+#ldShell .ld-featured .cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(var(--ld-cover-b))}
+#ldShell .ld-featured .cover span{font-weight:600;color:var(--ld-muted);padding:12px;text-align:center}
+#ldShell .ld-featured .info{flex:1;min-width:0;display:flex;flex-direction:column;padding:8px 8px 8px 0}
+#ldShell .ld-tag{align-self:flex-start;font-size:12px;font-weight:600;color:var(--ld-pink);background:var(--ld-accent-soft);border-radius:999px;padding:3px 9px}
+#ldShell .ld-featured h3{font-size:22px;font-weight:700;letter-spacing:-.02em;margin:12px 0 0;color:var(--ld-text)}
+#ldShell .ld-featured .meta{color:var(--ld-muted);font-size:13.5px;margin-top:3px}
+#ldShell .ld-featured .desc{color:var(--ld-muted);font-size:14px;margin-top:10px;max-width:34ch}
+#ldShell .ld-featured .acts{margin-top:auto;padding-top:18px;display:flex;gap:8px;flex-wrap:wrap}
+#ldShell .ld-quick{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#ldShell .ld-quick button{display:flex;align-items:center;gap:11px;min-height:52px;padding:8px 12px;border:1px solid var(--ld-line);border-radius:12px;text-align:left;font-size:14px;font-weight:600;background:var(--ld-bg);color:var(--ld-text)}
+#ldShell .ld-quick button:hover{background:var(--ld-hover)}
+#ldShell .ld-quick small{display:block;font-size:12px;font-weight:400;color:var(--ld-faint);line-height:1.25}
+#ldShell .ld-tile{width:36px;height:36px;flex:none;display:grid;place-items:center;border-radius:10px;background:var(--ld-surface2);color:var(--ld-muted)}
+#ldShell .ld-tile svg.i{width:17px;height:17px}
+
+/* games */
+#ldShell .ld-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 12px}
+#ldShell .ld-game{text-align:left}
+#ldShell .ld-game .cov{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;background:var(--ld-surface2);display:grid;place-items:center;width:100%}
+#ldShell .ld-game .cov img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(var(--ld-cover-b))}
+#ldShell .ld-game .cov span{font-weight:600;font-size:13px;color:var(--ld-muted);padding:12px;text-align:center}
+#ldShell .ld-game:hover .cov,#ldShell .ld-game:focus-within .cov{box-shadow:0 0 0 2px var(--ld-accent)}
+#ldShell .ld-game .row{display:flex;align-items:center;gap:6px;padding:10px 2px 0}
+#ldShell .ld-game .row>div{flex:1;min-width:0}
+#ldShell .ld-game h4{font-size:14.5px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.01em;margin:0;color:var(--ld-text);text-transform:none}
+#ldShell .ld-game .cat{font-size:12px;color:var(--ld-faint);margin-top:1px}
+#ldShell.ld-notags .ld-game .cat,#ldShell.ld-notags .ld-featured .meta{display:none}
+#ldShell .ld-fav{width:36px;height:36px;flex:none;display:grid;place-items:center;border-radius:10px;color:var(--ld-faint)}
+#ldShell .ld-fav:hover{background:var(--ld-hover);color:var(--ld-text)}
+#ldShell .ld-fav svg.i{width:17px;height:17px}
+#ldShell .ld-fav.on{color:var(--ld-accent)}
+#ldShell .ld-fav.on svg.i{fill:var(--ld-accent)}
+#ldShell .ld-empty{border:1px dashed var(--ld-border2);border-radius:14px;padding:38px 20px;text-align:center;color:var(--ld-muted)}
+#ldShell .ld-empty b{display:block;color:var(--ld-text);font-size:16px;margin-bottom:4px}
+#ldShell .ld-empty .ld-btn{margin-top:16px}
+#ldShell .ld-toolbar{display:flex;flex-direction:column;gap:12px;margin-bottom:16px}
+#ldShell .ld-toolbar .line{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+#ldShell .ld-toolbar .ld-search{flex:1;min-width:200px;width:auto;height:42px;border-radius:12px}
+#ldShell .ld-chips{display:flex;gap:7px;flex-wrap:wrap}
+#ldShell .ld-chip{height:36px;padding:0 14px;border:1px solid var(--ld-border);border-radius:999px;color:var(--ld-muted);font-size:13.5px;font-weight:600;background:transparent}
+#ldShell .ld-chip:hover{color:var(--ld-text);border-color:var(--ld-border2)}
+#ldShell .ld-chip.on{background:var(--ld-accent-soft);color:var(--ld-text);border-color:var(--ld-accent)}
+#ldShell .ld-seg{display:inline-flex;padding:3px;gap:2px;background:var(--ld-input);border:1px solid var(--ld-border);border-radius:999px;flex-wrap:wrap}
+#ldShell .ld-seg button{height:32px;min-height:32px;padding:0 14px;border-radius:999px;font-size:13px;font-weight:600;color:var(--ld-muted)}
+#ldShell .ld-seg button.on{background:var(--ld-surface2);color:var(--ld-text)}
+#ldShell .ld-count{margin-left:auto;font-size:13px;font-weight:500;color:var(--ld-faint)}
+
+/* settings */
+#ldShell .ld-settings{max-width:820px}
+#ldShell .ld-profile{display:flex;align-items:center;gap:16px}
+#ldShell .ld-profile .ld-av{width:58px;height:58px;font-size:22px}
+#ldShell .ld-profile>div{flex:1;min-width:0}
+#ldShell .ld-profile h3{font-size:18px;font-weight:700;letter-spacing:-.02em;margin:0;color:var(--ld-text)}
+#ldShell .ld-profile p{color:var(--ld-muted);font-size:13.5px;margin-top:2px}
+#ldShell .ld-profile .acts{display:flex;gap:8px;flex-wrap:wrap}
+#ldShell .ld-srows{display:flex;flex-direction:column}
+#ldShell .ld-srow{display:flex;align-items:center;gap:14px;padding:15px 0;border-top:1px solid var(--ld-border)}
+#ldShell .ld-srow:first-of-type{border-top:0;padding-top:2px}
+#ldShell .ld-srow:last-child{padding-bottom:2px}
+#ldShell .ld-srow .tx{flex:1;min-width:0}
+#ldShell .ld-srow h4{font-size:14.5px;font-weight:650;margin:0;color:var(--ld-text);text-transform:none;letter-spacing:0}
+#ldShell .ld-srow p{color:var(--ld-muted);font-size:13px;margin-top:1px}
+#ldShell .ld-srow.danger h4{color:var(--ld-danger)}
+#ldShell .ld-srow .val{font-size:13px;color:var(--ld-muted);white-space:nowrap}
+#ldShell .ld-switch{width:48px;height:36px;flex:none;display:grid;place-items:center;border-radius:999px}
+#ldShell .ld-switch i{display:block;width:46px;height:27px;border-radius:999px;background:var(--ld-surface2);border:1px solid var(--ld-border2);position:relative;transition:background .15s}
+#ldShell .ld-switch i::after{content:"";position:absolute;top:3px;left:3px;width:19px;height:19px;border-radius:50%;background:var(--ld-muted);transition:transform .15s,background .15s}
+#ldShell .ld-switch[aria-checked="true"] i{background:var(--ld-accent);border-color:var(--ld-accent)}
+#ldShell .ld-switch[aria-checked="true"] i::after{transform:translateX(18px);background:#fff}
+#ldShell .ld-dots{display:flex;gap:4px;flex-wrap:wrap}
+#ldShell .ld-dot{width:38px;height:38px;display:grid;place-items:center;border-radius:50%}
+#ldShell .ld-dot i{width:24px;height:24px;border-radius:50%;display:block}
+#ldShell .ld-dot.on i{box-shadow:0 0 0 2px var(--ld-surface),0 0 0 4px var(--ld-text)}
+#ldShell input[type=range]{-webkit-appearance:none;appearance:none;width:170px;height:36px;background:none;cursor:pointer;border:0!important;padding:0;box-shadow:none!important}
+#ldShell input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:99px;background:var(--ld-surface2)}
+#ldShell input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-8px;border-radius:50%;background:var(--ld-text);border:0}
+#ldShell input[type=range]::-moz-range-track{height:4px;border-radius:99px;background:var(--ld-surface2)}
+#ldShell input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--ld-text);border:0}
+#ldShell .ld-keys{display:grid;grid-template-columns:1fr 1fr;gap:4px 28px}
+#ldShell .ld-keys div{display:flex;align-items:center;gap:10px;min-height:40px;border-top:1px solid var(--ld-border);font-size:13.5px;color:var(--ld-muted)}
+#ldShell .ld-keys div:nth-child(-n+2){border-top:0}
+#ldShell kbd{font-size:12px;font-weight:600;color:var(--ld-text);background:var(--ld-input);border:1px solid var(--ld-border2);border-bottom-width:2px;border-radius:7px;padding:2px 8px;min-width:30px;text-align:center}
+#ldShell .ld-tabs{display:none}
+body.ld-calm #ldShell *,body.ld-calm .win.lx-page *{transition:none!important}
+@media(prefers-reduced-motion:reduce){#ldShell *{transition:none!important}}
+
+@media(max-width:1060px){
+  #ldShell .ld-grid{grid-template-columns:repeat(3,1fr)}
+  #ldShell .ld-duo{grid-template-columns:1fr}
+}
+@media(max-width:820px){
+  #ldShell .ld-panel{margin-left:0;padding:0 16px calc(112px + env(safe-area-inset-bottom,0px))}
+  #ldShell .ld-sb{display:none;width:min(284px,86vw);z-index:70}
+  body.ld-drawer #ldShell .ld-sb{display:flex}
+  #ldShell .ld-logo .ld-close{display:grid}
+  #ldShell .ld-scrim{display:block;position:fixed;inset:0;z-index:65;background:rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:opacity .2s}
+  body.ld-drawer #ldShell .ld-scrim{opacity:1;pointer-events:auto}
+  #ldShell .ld-menu{display:grid}
+  #ldShell .ld-top{height:60px;gap:10px;padding-top:env(safe-area-inset-top,0px)}
+  #ldShell .ld-top .ld-search,#ldShell .ld-top .ld-btn{display:none}
+  #ldShell .ld-crumb .root{display:none}
+  #ldShell .ld-mlogo{font:700 18px var(--ld-sans);letter-spacing:-.02em;color:var(--ld-text)}
+  #ldShell .ld-mlogo b{color:var(--ld-pink)}
+  #ldShell .ld-ph{margin:20px 0 16px}
+  #ldShell .ld-ph h1{font-size:25px}
+  #ldShell .ld-stats{grid-template-columns:1fr 1fr}
+  #ldShell .ld-stat{padding:15px 16px}
+  #ldShell .ld-stat .v{font-size:26px}
+  #ldShell .ld-card{padding:17px}
+  #ldShell .ld-featured{flex-direction:column;padding:10px;gap:4px}
+  #ldShell .ld-featured .cover{width:100%;min-height:0;aspect-ratio:16/9}
+  #ldShell .ld-featured .info{padding:12px 8px 8px}
+  #ldShell .ld-featured .desc{max-width:none}
+  #ldShell .ld-grid{grid-template-columns:1fr 1fr;gap:12px 10px}
+  #ldShell .ld-quick{grid-template-columns:1fr 1fr}
+  #ldShell .ld-quick button{gap:9px;padding:8px 10px;font-size:13.5px}
+  #ldShell .ld-profile{align-items:flex-start;flex-wrap:wrap}
+  #ldShell .ld-profile .acts{flex:1 0 100%;width:100%}
+  #ldShell .ld-profile .acts .ld-btn{flex:1}
+  #ldShell .ld-keys{grid-template-columns:1fr}
+  #ldShell .ld-keys div:nth-child(2){border-top:1px solid var(--ld-border)}
+  #ldShell input[type=range]{width:120px}
+  #ldShell .ld-srow{gap:11px}
+  #ldShell .ld-srow .ld-tile{display:none}
+  #ldShell .ld-count{display:none}
+  #ldShell .ld-tabs{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:50;
+    background:var(--ld-surface);border-top:1px solid var(--ld-border);
+    padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}
+  #ldShell .ld-tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:52px;border-radius:12px;color:var(--ld-faint);font-size:11px;font-weight:600}
+  #ldShell .ld-tabs button svg.i{width:21px;height:21px}
+  #ldShell .ld-tabs button.on{color:var(--ld-text)}
+  #ldShell .ld-tabs button.on svg.i{color:var(--ld-accent)}
+}
+@media(min-width:821px){#ldShell .ld-mlogo{display:none}}
+
+/* app pages inside the panel, flat */
+.win.lx-page{left:var(--ld-sb)!important;right:0!important;top:0!important;bottom:0!important;width:auto!important;height:auto!important;
+  background:var(--ld-bg)!important;color:var(--ld-text);font-family:var(--ld-sans);animation:none}
+.win.lx-page .tb{background:var(--ld-surface);border-bottom:1px solid var(--ld-border);backdrop-filter:none}
+.win.lx-page .bk{background:var(--ld-surface2);border:1px solid var(--ld-border);color:var(--ld-text);border-radius:12px;width:40px;height:40px}
+.win.lx-page .lx-ic{background:var(--ld-accent-soft);color:var(--ld-accent);border-radius:10px}
+.win.lx-page .lx-title{font-size:17px;font-weight:700;color:var(--ld-text)}
+.win.lx-page .body{background:var(--ld-bg);color:var(--ld-text)}
+.lcframe{background:var(--ld-bg)!important}
+.btn,.pb{min-height:40px;border-radius:10px;background:var(--ld-surface);border:1px solid var(--ld-border2);color:var(--ld-text);font-family:var(--ld-sans)}
+.btn:hover,.pb:hover{background:var(--ld-surface2)}
+.btn.on,.btn.acc,.pb.acc,.acc{background:var(--ld-accent)!important;color:var(--ld-accent-ink)!important;border-color:var(--ld-accent)}
+.btn.bad,.pb.danger{background:transparent!important;color:var(--ld-danger);border-color:var(--ld-border)}
+input,select,textarea{border-radius:10px;background:var(--ld-input)!important;border:1px solid var(--ld-border)!important;color:var(--ld-text)!important;font-family:var(--ld-sans)}
+input:focus,select:focus,textarea:focus{border-color:var(--ld-accent)!important;box-shadow:0 0 0 3px var(--ld-accent-soft)}
+input[type=range]{accent-color:var(--ld-accent)}
+h4{color:var(--ld-muted)}
+.tg.on{background:var(--ld-accent)}
+#toast{top:auto;bottom:calc(26px + env(safe-area-inset-bottom,0px));background:var(--ld-surface2);border:1px solid var(--ld-border2);border-radius:12px;color:var(--ld-text);font-family:var(--ld-sans)}
+.cm{background:var(--ld-surface);border:1px solid var(--ld-border2);border-radius:14px;box-shadow:none;color:var(--ld-text)}
+.sheet{background:rgba(0,0,0,.62);backdrop-filter:none}
+.sheet>div{background:var(--ld-surface);border:1px solid var(--ld-border2);border-radius:16px;color:var(--ld-text)}
+.pfsheet{background:rgba(0,0,0,.62)!important;backdrop-filter:none}
+.pfcard{background:var(--ld-surface)!important;border:1px solid var(--ld-border2);border-radius:16px!important;color:var(--ld-text)}
+#sp{background:rgba(0,0,0,.62);backdrop-filter:none}
+#sp>div{background:var(--ld-surface);border:1px solid var(--ld-border2);border-radius:16px;box-shadow:none}
+#sp input{border-bottom:1px solid var(--ld-border)!important;color:var(--ld-text)!important}
+#spr .it{color:var(--ld-text);border-radius:10px}
+#spr .it:hover,#spr .it:focus-visible{background:var(--ld-hover)}
+.lgh{background:var(--ld-bg);backdrop-filter:none}
+.lgc .btn{border-radius:999px}
+.gt{background:var(--ld-surface);border:1px solid var(--ld-line);border-radius:14px;color:var(--ld-text)}
+.gt:hover,.gt:focus-visible{transform:none;border-color:var(--ld-accent)}
+.gth{background:var(--ld-surface2);border-radius:10px}
+.gth em{color:var(--ld-muted)}
+.gt small{color:var(--ld-muted)}
+.lgb{border-bottom:1px solid var(--ld-border)}
+.lbt,.brbar{background:var(--ld-surface);border-bottom:1px solid var(--ld-border)}
+.lbb,.brb{background:var(--ld-surface2);border:1px solid var(--ld-border);color:var(--ld-text);border-radius:10px;width:40px;height:40px}
+.lbg{background:var(--ld-accent-soft);color:var(--ld-accent);border-radius:16px}
+.lbs{color:var(--ld-muted)}
+.lbn{color:var(--ld-faint)}
+.brtab{background:var(--ld-surface2);border:1px solid var(--ld-border);color:var(--ld-text);border-radius:10px 10px 0 0}
+.brtab.on{background:var(--ld-accent-soft)}
+.brcard,.brtile{background:var(--ld-surface);border:1px solid var(--ld-line);border-radius:14px;color:var(--ld-text)}
+.brmenu,.brsheet{background:var(--ld-surface)!important;border:1px solid var(--ld-border2);border-radius:14px;color:var(--ld-text)}
+.aimd{background:var(--ld-surface);border:1px solid var(--ld-line);border-radius:14px;color:var(--ld-text)}
+.aiu .aimd,.aim-r.aiu .aimd{background:var(--ld-accent-soft);color:var(--ld-text)}
+.aif{background:var(--ld-surface);border-top:1px solid var(--ld-border)}
+.aicard,.aistat{background:var(--ld-surface);border:1px solid var(--ld-line);border-radius:14px;color:var(--ld-text)}
+.aisg button,.aisg2 button{background:var(--ld-surface);border:1px solid var(--ld-border);color:var(--ld-text)}
+.aiempty{color:var(--ld-muted)}
+.actabs{background:var(--ld-input);border:1px solid var(--ld-border)}
+.actabs button{color:var(--ld-muted)}
+.actabs button.on{background:var(--ld-accent);color:var(--ld-accent-ink)}
+.acav{background:var(--ld-accent-soft);color:var(--ld-accent);border-radius:50%}
+.adt button{background:var(--ld-surface);border:1px solid var(--ld-border);color:var(--ld-text)}
+.adt button.on{background:var(--ld-accent);color:var(--ld-accent-ink);border-color:var(--ld-accent)}
+.ads,.adr{background:var(--ld-surface);border:1px solid var(--ld-line);border-radius:14px;color:var(--ld-text)}
+.ads small,.adr small,.adm{color:var(--ld-muted)}
+.adp{background:var(--ld-accent-soft);color:var(--ld-accent)}
+.adp.bad{background:var(--ld-danger-soft);color:var(--ld-danger)}
+.adn.on{background:var(--ld-surface2);border:1px solid var(--ld-border2);color:var(--ld-text)}
+.adn.bad.on{background:var(--ld-danger-soft);border-color:var(--ld-danger)}
+.sp-r:hover,.nv:hover,.nv.on{background:var(--ld-hover)}
+.sp-bar{background:var(--ld-surface)!important;border-top:1px solid var(--ld-border);backdrop-filter:none}
+.msg.me{background:var(--ld-accent);color:var(--ld-accent-ink)}
+.msg.ai{background:var(--ld-surface);border:1px solid var(--ld-line)}
+.lx-signin-card{background:var(--ld-surface);border:1px solid var(--ld-line);border-radius:16px;backdrop-filter:none;box-shadow:none;color:var(--ld-text)}
+.lx-signin-mark{background:var(--ld-accent-soft);color:var(--ld-accent);border-radius:14px}
+.lx-signin-card p{color:var(--ld-muted)}
+.lx-seg{background:var(--ld-input);border:1px solid var(--ld-border)}
+.lx-seg button{color:var(--ld-muted)}
+.lx-seg button.on{background:var(--ld-accent);color:var(--ld-accent-ink)}
+.lx-err{color:var(--ld-danger)}
+.lx-go{border-radius:10px;background:var(--ld-accent);color:var(--ld-accent-ink)}
+.lx-guest{color:var(--ld-muted)}
+.lx-guest:hover{color:var(--ld-accent)}
+a{color:var(--ld-accent)}
+@media(max-width:820px){
+  .win.lx-page{left:0!important;bottom:calc(64px + env(safe-area-inset-bottom,0px))!important}
+  #toast{bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+}
+</style>
+<div id="ldShell">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="ld-i-dash" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></symbol>
+<symbol id="ld-i-pad" viewBox="0 0 24 24"><path d="M6 9h12a5 5 0 0 1 5 5c0 2.2-1.8 4-4 4-1.2 0-2.3-.5-3-1.4L15.4 16H8.6L8 16.6C7.3 17.5 6.2 18 5 18c-2.2 0-4-1.8-4-4a5 5 0 0 1 5-5Z"/><path d="M7 12v3M5.5 13.5h3"/><circle cx="16" cy="12.5" r=".6" fill="currentColor"/><circle cx="18.5" cy="15" r=".6" fill="currentColor"/></symbol>
+<symbol id="ld-i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"/></symbol>
+<symbol id="ld-i-chat" viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-3-.4-4.2-1.1L3 20l1.1-5.3A8.5 8.5 0 1 1 21 11.5Z"/></symbol>
+<symbol id="ld-i-store" viewBox="0 0 24 24"><path d="M4 7l1.2-3h13.6L20 7M4 7h16v2.5a3 3 0 0 1-6 0 3 3 0 0 1-4 0 3 3 0 0 1-6 0V7ZM5.5 12.5V20h13v-7.5M9.5 20v-4h5v4"/></symbol>
+<symbol id="ld-i-bot" viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 8V4M8.5 4h7"/><circle cx="9" cy="13.5" r=".7" fill="currentColor"/><circle cx="15" cy="13.5" r=".7" fill="currentColor"/><path d="M9.5 17h5"/></symbol>
+<symbol id="ld-i-music" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></symbol>
+<symbol id="ld-i-book" viewBox="0 0 24 24"><path d="M5 3h13a1 1 0 0 1 1 1v17H6a2 2 0 0 1-2-2V4a1 1 0 0 1 1-1ZM4 19a2 2 0 0 1 2-2h13"/></symbol>
+<symbol id="ld-i-watch" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5l5 2.5-5 2.5v-5Z"/></symbol>
+<symbol id="ld-i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.4-3.4 4.2-5 7.5-5s6.1 1.6 7.5 5"/></symbol>
+<symbol id="ld-i-gear" viewBox="0 0 24 24"><path d="M4 7h9M17.5 7H20M4 12h3M11.5 12H20M4 17h11M19.5 17H20"/><circle cx="15.2" cy="7" r="2.2"/><circle cx="9.2" cy="12" r="2.2"/><circle cx="17.2" cy="17" r="2.2"/></symbol>
+<symbol id="ld-i-shield" viewBox="0 0 24 24"><path d="M12 3l7 2.6V11c0 4.8-3 8.2-7 10-4-1.8-7-5.2-7-10V5.6L12 3Z"/><path d="M9 11.5l2.2 2.2L15.5 9.5"/></symbol>
+<symbol id="ld-i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20.5 20.5 16 16"/></symbol>
+<symbol id="ld-i-chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+<symbol id="ld-i-heart" viewBox="0 0 24 24"><path d="M12 20.3C6.4 16.6 3.5 13.4 3.5 9.9A4.6 4.6 0 0 1 12 6.7a4.6 4.6 0 0 1 8.5 3.2c0 3.5-2.9 6.7-8.5 10.4Z"/></symbol>
+<symbol id="ld-i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+<symbol id="ld-i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/></symbol>
+<symbol id="ld-i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5 5l1.8 1.8M17.2 17.2 19 19M19 5l-1.8 1.8M6.8 17.2 5 19"/></symbol>
+<symbol id="ld-i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></symbol>
+<symbol id="ld-i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.2 0 1.8-.8 1.8-1.7 0-1.2-1-1.7-1-2.8 0-1 .8-1.7 2-1.7H17a4 4 0 0 0 4-4c0-4.4-4-7.8-9-7.8Z"/><circle cx="7.5" cy="10.5" r=".8" fill="currentColor"/><circle cx="12" cy="7.5" r=".8" fill="currentColor"/><circle cx="16.5" cy="10.5" r=".8" fill="currentColor"/></symbol>
+<symbol id="ld-i-max" viewBox="0 0 24 24"><path d="M8 3H4a1 1 0 0 0-1 1v4M16 3h4a1 1 0 0 1 1 1v4M8 21H4a1 1 0 0 1-1-1v-4M16 21h4a1 1 0 0 0 1-1v-4"/></symbol>
+<symbol id="ld-i-tag" viewBox="0 0 24 24"><path d="M3.5 12.5v-9h9L21 12l-8.5 8.5-9-8Z"/><circle cx="8" cy="8" r="1.2"/></symbol>
+<symbol id="ld-i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9.5 7V4h5v3M6.5 7l1 13h9l1-13M10 11v5M14 11v5"/></symbol>
+<symbol id="ld-i-down" viewBox="0 0 24 24"><path d="M12 3v12M7 10.5 12 15.5l5-5M4 19.5h16"/></symbol>
+<symbol id="ld-i-up" viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M4 19.5h16"/></symbol>
+<symbol id="ld-i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6h.01"/></symbol>
+<symbol id="ld-i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="ld-i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+<symbol id="ld-i-play" viewBox="0 0 24 24"><path d="M7 4.5 19 12 7 19.5v-15Z"/></symbol>
+<symbol id="ld-i-motion" viewBox="0 0 24 24"><path d="M3 12h4l2.5-6 4 12 2.5-6h5"/></symbol>
+</defs></svg>
+
+<aside class="ld-sb" id="ldSidebar" aria-label="Lumio">
+  <div class="ld-logo">lumio<b>.</b>
+    <button class="ld-close" id="ldDrawerClose" aria-label="Close menu"><svg class="i"><use href="#ldShell-i-x"/></svg></button>
+  </div>
+  <button class="ld-psel" id="ldPsel">
+    <span class="ld-av" data-ld-av>G</span>
+    <span class="t"><small data-ld-psmall>Playing as</small><span class="n" data-ld-pname>guest</span></span>
+    <svg class="i"><use href="#ldShell-i-chev"/></svg>
+  </button>
+  <nav class="ld-nav" id="ldNav">
+    <button data-ld-go="overview" class="on"><svg class="i"><use href="#ldShell-i-dash"/></svg>Overview</button>
+    <button data-ld-go="games"><svg class="i"><use href="#ldShell-i-pad"/></svg>Games<svg class="i chev"><use href="#ldShell-i-chev"/></svg></button>
+    <button data-ld-app="browser"><svg class="i"><use href="#ldShell-i-globe"/></svg>Browser<svg class="i chev"><use href="#ldShell-i-chev"/></svg></button>
+    <button data-ld-app="chat"><svg class="i"><use href="#ldShell-i-chat"/></svg>Chat<span class="badge" data-ld-signin-badge>sign in</span></button>
+    <button data-ld-app="shop"><svg class="i"><use href="#ldShell-i-store"/></svg>Shop<svg class="i chev"><use href="#ldShell-i-chev"/></svg></button>
+    <button data-ld-app="ai"><svg class="i"><use href="#ldShell-i-bot"/></svg>Lumio AI</button>
+    <div class="ld-grp">Library</div>
+    <button data-ld-app="music"><svg class="i"><use href="#ldShell-i-music"/></svg>Music<svg class="i chev"><use href="#ldShell-i-chev"/></svg></button>
+    <button data-ld-app="manga"><svg class="i"><use href="#ldShell-i-book"/></svg>Manga<svg class="i chev"><use href="#ldShell-i-chev"/></svg></button>
+    <button data-ld-app="watch"><svg class="i"><use href="#ldShell-i-watch"/></svg>Watch<svg class="i chev"><use href="#ldShell-i-chev"/></svg></button>
+    <div class="ld-grp">Settings</div>
+    <button data-ld-app="account"><svg class="i"><use href="#ldShell-i-user"/></svg>Account<svg class="i chev"><use href="#ldShell-i-chev"/></svg></button>
+    <button data-ld-go="settings"><svg class="i"><use href="#ldShell-i-gear"/></svg>Settings</button>
+    <button data-ld-app="admin"><svg class="i"><use href="#ldShell-i-shield"/></svg>Admin</button>
+  </nav>
+  <div class="ld-sb-bottom">
+    <div class="ld-row2">
+      <button class="ld-pill" id="ldPaletteBtn"><svg class="i"><use href="#ldShell-i-search"/></svg>Search apps</button>
+      <button class="ld-pill sq" id="ldThemeBtn" aria-label="Switch theme"><svg class="i"><use href="#ldShell-i-sun"/></svg></button>
+    </div>
+    <div class="ld-me" id="ldMe"></div>
+  </div>
+</aside>
+<div class="ld-scrim" id="ldScrim"></div>
+
+<main class="ld-panel"><div class="ld-wrap">
+  <header class="ld-top">
+    <button class="ld-menu" id="ldDrawerOpen" aria-label="Open menu" aria-expanded="false"><svg class="i"><use href="#ldShell-i-menu"/></svg></button>
+    <span class="ld-mlogo">lumio<b>.</b></span>
+    <nav class="ld-crumb" aria-label="Breadcrumb">
+      <span class="root">Dashboard</span>
+      <svg class="i root"><use href="#ldShell-i-chev"/></svg>
+      <b id="ldCrumb">Overview</b>
+    </nav>
+    <div class="r">
+      <label class="ld-search"><svg class="i"><use href="#ldShell-i-search"/></svg>
+        <input id="ldTopSearch" type="search" placeholder="Search games" autocomplete="off"><kbd>/</kbd>
+      </label>
+      <button class="ld-btn" id="ldTopAccount">Sign in</button>
+    </div>
+  </header>
+
+  <section class="ld-screen on" id="ld-screen-overview">
+    <div class="ld-ph"><div>
+      <h1>Overview</h1>
+      <p>Your games, library and shortcuts.</p>
+    </div>
+    <button class="ld-btn p" data-ld-go="games"><svg class="i"><use href="#ldShell-i-pad"/></svg>Browse games</button></div>
+    <div class="ld-stack">
+      <div class="ld-stats">
+        <section class="ld-stat"><div class="lb"><svg class="i"><use href="#ldShell-i-pad"/></svg>Games in catalog</div><div class="v" id="ldStatGames">—</div><div class="s" id="ldStatGamesSub">Loading catalog</div></section>
+        <section class="ld-stat"><div class="lb"><svg class="i"><use href="#ldShell-i-clock"/></svg>Recently played</div><div class="v" id="ldStatRecent">0</div><div class="s" id="ldStatRecentSub">Nothing played yet</div></section>
+        <section class="ld-stat"><div class="lb"><svg class="i"><use href="#ldShell-i-heart"/></svg>Favorites</div><div class="v" id="ldStatFav">0</div><div class="s">Tap the heart on a game</div></section>
+        <section class="ld-stat"><div class="lb"><svg class="i"><use href="#ldShell-i-coin"/></svg>Orbs</div><div class="v" id="ldStatOrbs">—</div><div class="s" id="ldStatOrbsSub"><button data-ld-app="shop">Sign in</button> to see your balance</div></section>
+      </div>
+      <div class="ld-duo">
+        <section class="ld-card ld-featured" id="ldFeatured"></section>
+        <section class="ld-card">
+          <div class="ld-ch"><div><h3>Quick launch</h3><p>The rest of Lumio, one tap away.</p></div></div>
+          <div class="ld-quick" id="ldQuick"></div>
+        </section>
+      </div>
+      <section>
+        <div class="ld-ch" style="margin-bottom:12px;padding:0 2px">
+          <div><h3>From the catalog</h3><p>A few to start with.</p></div>
+          <button class="ld-linkbtn" data-ld-go="games">View all<svg class="i"><use href="#ldShell-i-chev"/></svg></button>
+        </div>
+        <div class="ld-grid" id="ldPopularGrid"></div>
+      </section>
+    </div>
+  </section>
+
+  <section class="ld-screen" id="ld-screen-games">
+    <div class="ld-ph"><div>
+      <h1>Games</h1>
+      <p>Search the catalog, or filter by what you feel like playing.</p>
+    </div></div>
+    <div class="ld-toolbar">
+      <div class="line">
+        <label class="ld-search"><svg class="i"><use href="#ldShell-i-search"/></svg>
+          <input id="ldGameSearch" type="search" placeholder="Search games" autocomplete="off" aria-label="Search games">
+        </label>
+        <div class="ld-seg" id="ldSortSeg" role="group" aria-label="Sort games">
+          <button class="on" data-ld-sort="featured">Featured</button>
+          <button data-ld-sort="az">A–Z</button>
+          <button data-ld-sort="fav">Favorites</button>
+          <button data-ld-sort="recent">Recent</button>
+        </div>
+      </div>
+      <div class="line">
+        <div class="ld-chips" id="ldChips"></div>
+        <span class="ld-count" id="ldGameCount"></span>
+      </div>
+    </div>
+    <div class="ld-grid" id="ldGamesGrid"></div>
+    <div class="ld-empty" id="ldGamesEmpty" hidden>
+      <b>No games match that</b>
+      Try a different search or category.
+      <br><button class="ld-btn sm" id="ldClearFilter">Clear filters</button>
+    </div>
+  </section>
+
+  <section class="ld-screen" id="ld-screen-settings">
+    <div class="ld-ph"><div>
+      <h1>Settings</h1>
+      <p>How Lumio looks, how games open, and your saved data.</p>
+    </div></div>
+    <div class="ld-stack ld-settings" id="ldSettingsBody"></div>
+  </section>
+</div></main>
+
+<nav class="ld-tabs" id="ldTabs" aria-label="Lumio">
+  <button data-ld-go="overview" class="on"><svg class="i"><use href="#ldShell-i-dash"/></svg>Home</button>
+  <button data-ld-go="games"><svg class="i"><use href="#ldShell-i-pad"/></svg>Games</button>
+  <button id="ldTabSearch"><svg class="i"><use href="#ldShell-i-search"/></svg>Search</button>
+  <button data-ld-app="chat"><svg class="i"><use href="#ldShell-i-chat"/></svg>Chat</button>
+  <button data-ld-go="settings"><svg class="i"><use href="#ldShell-i-gear"/></svg>Settings</button>
+</nav>
+</div>
+<script>
+(function(){try{
+var q=function(s,e){return (e||document).querySelector(s)};
+var qa=function(s,e){return Array.prototype.slice.call((e||document).querySelectorAll(s))};
+function ldEsc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function icon(n){return '<svg class="i"><use href="#ldShell-i-'+n+'"/></svg>'}
+function isUser(){return typeof AUTH!=='undefined'&&AUTH.mode==='user'}
+function store(k,d){try{var v=JSON.parse(localStorage.getItem(k)||'null');return v==null?d:v}catch(e){return d}}
+function put(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+
+var ACCENTS=[
+ {name:'Pink',dark:'#ff6fb5',darkSoft:'rgba(255,111,181,.15)',darkInk:'#2a0c1c',light:'#c2186b',lightSoft:'rgba(194,24,107,.12)',lightInk:'#ffffff'},
+ {name:'Blue',dark:'#7f98f0',darkSoft:'rgba(127,152,240,.15)',darkInk:'#0b0f2e',light:'#3f55c9',lightSoft:'rgba(63,85,201,.12)',lightInk:'#ffffff'},
+ {name:'Lavender',dark:'#a995f0',darkSoft:'rgba(169,149,240,.16)',darkInk:'#171036',light:'#6d4fc2',lightSoft:'rgba(109,79,194,.12)',lightInk:'#ffffff'},
+ {name:'Ice',dark:'#7cc4e8',darkSoft:'rgba(124,196,232,.15)',darkInk:'#06233a',light:'#1d7fb8',lightSoft:'rgba(29,127,184,.12)',lightInk:'#ffffff'},
+ {name:'Silver',dark:'#dfe3ff',darkSoft:'rgba(223,227,255,.14)',darkInk:'#10142e',light:'#4a4f6e',lightSoft:'rgba(74,79,110,.12)',lightInk:'#ffffff'}
+];
+var S=Object.assign({theme:'dark',accent:'Pink',brightness:100,calm:false,fullscreen:false,tags:true},store('lumio_dash',{}));
+var favs=store('lumio_favs',[]); if(!Array.isArray(favs))favs=[];
+var recent=store('lumio_recent',[]); if(!Array.isArray(recent))recent=[];
+var catalog=[],catLoaded=false,curScreen='overview',curApp=null,cat='All',sort='featured',query='';
+var orbsFor='',orbsVal=null;
+function saveS(){put('lumio_dash',S)}
+function saveFavs(){put('lumio_favs',favs)}
+function saveRecent(){put('lumio_recent',recent)}
+function accent(){return ACCENTS.filter(function(a){return a.name===S.accent})[0]||ACCENTS[0]}
+function applyLook(){
+  var a=accent(),light=S.theme==='light',r=document.documentElement.style;
+  document.documentElement.dataset.theme=light?'light':'dark';
+  r.setProperty('--ld-accent',light?a.light:a.dark);
+  r.setProperty('--ld-accent-soft',light?a.lightSoft:a.darkSoft);
+  r.setProperty('--ld-accent-ink',light?a.lightInk:a.darkInk);
+  r.setProperty('--ld-pink',light?'#c2186b':'#ff6fb5');
+  r.setProperty('--ld-cover-b',S.brightness/100);
+  r.setProperty('--a',light?a.light:a.dark);
+  document.body.classList.toggle('ld-calm',!!S.calm);
+  var ld=q('#ldShell'); if(ld)ld.classList.toggle('ld-notags',!S.tags);
+  var tb=q('#ldThemeBtn'); if(tb)tb.innerHTML=icon(light?'moon':'sun');
+  try{if(typeof st!=='undefined'){st.a=light?a.light:a.dark;if(typeof save==='function')save()}}catch(e){}
+}
+applyLook();
+
+/* ---- user / sidebar ---- */
+function syncUser(){
+  var u=isUser(),name=u?AUTH.name:'Guest',ini=(name[0]||'G').toUpperCase();
+  qa('[data-ld-av]').forEach(function(e){e.textContent=ini});
+  var pn=q('[data-ld-pname]'); if(pn)pn.textContent=u?name:'guest';
+  var ps=q('[data-ld-psmall]'); if(ps)ps.textContent=u?(AUTH.admin?'Admin account':'Lumio account'):'Playing as';
+  var badge=q('[data-ld-signin-badge]'); if(badge)badge.style.display=u?'none':'';
+  var top=q('#ldTopAccount'); if(top)top.textContent=u?name:'Sign in';
+  var me=q('#ldMe');
+  if(me)me.innerHTML='<span class="ld-av">'+ldEsc(ini)+'</span><span class="t"><small>'+(u?'Signed in as':'Not signed in')+'</small><span class="n">'+ldEsc(name)+'</span></span>'
+    +(u?'<button class="ld-signout" id="ldSignOut">Sign out</button>':'<button class="ld-signin" data-ld-app="account">Sign in</button>');
+  var so=q('#ldSignOut'); if(so)so.onclick=function(){signOut()};
+  if(u&&orbsFor!==name){orbsFor=name;orbsVal=null;fetchOrbs(name)}
+  if(!u){orbsFor='';orbsVal=null}
+  renderStats();renderSettings();
+}
+function fetchOrbs(name){
+  if(typeof SESSION==='undefined'||!SESSION||!SESSION.t)return;
+  fetch('/api/lc/shop',{headers:{authorization:'Bearer '+SESSION.t},cache:'no-store'})
+    .then(function(r){return r.ok?r.json():null})
+    .then(function(d){if(d&&d.wallet&&typeof d.wallet.orbs==='number'&&orbsFor===name){orbsVal=d.wallet.orbs;renderStats()}})
+    .catch(function(){});
+}
+if(typeof paintUser==='function'){var _pu=paintUser;paintUser=function(){_pu();syncUser()}}
+if(typeof signOut==='function'){var _so=signOut;signOut=async function(){await _so();curApp=null;go('overview');syncUser()}}
+
+/* ---- navigation ---- */
+var TITLES={overview:'Overview',games:'Games',settings:'Settings'};
+function markNav(){
+  qa('#ldNav [data-ld-go], #ldTabs [data-ld-go]').forEach(function(b){
+    b.classList.toggle('on',!curApp&&b.dataset.ldGo===curScreen)});
+  qa('#ldNav [data-ld-app], #ldTabs [data-ld-app]').forEach(function(b){
+    b.classList.toggle('on',!!curApp&&b.dataset.ldApp===curApp)});
+}
+function closeAppPages(){
+  qa('.lx-signin-page').forEach(function(e){e.remove()});
+  qa('.win').forEach(function(w){var bk=w.querySelector('[data-bk]');if(bk)bk.click();else{try{w.onclose&&w.onclose()}catch(e){}w.remove()}});
+  curApp=null;
+}
+function go(screen){
+  closeAppPages();
+  curScreen=screen;
+  qa('#ldShell .ld-screen').forEach(function(s){s.classList.toggle('on',s.id==='ld-screen-'+screen)});
+  var c=q('#ldCrumb'); if(c)c.textContent=TITLES[screen];
+  document.body.classList.remove('ld-drawer');
+  markNav();window.scrollTo(0,0);
+  if(screen==='settings')renderSettings();
+  if(screen==='overview'){renderStats();renderFeatured()}
+}
+var prevOpen=(typeof open==='function')?open:null;
+open=function(id){
+  if(id==='games'){go('games');return}
+  if(id==='settings'){go('settings');return}
+  if(!prevOpen)return;
+  var before=curScreen;
+  prevOpen(id);
+  var w=q('.win.lx-page');
+  if(w){
+    curApp=(id==='shop')?'shop':id;
+    var c=q('#ldCrumb'); if(c)c.textContent=(typeof APPS!=='undefined'&&APPS[id==='shop'?'chat':id]&&APPS[id==='shop'?'chat':id].n)||TITLES[before];
+    var bk=w.querySelector('[data-bk]');
+    if(bk&&!bk.dataset.ldBack){bk.dataset.ldBack='1';var old=bk.onclick;bk.onclick=function(ev){if(old)old.call(bk,ev);curApp=null;markNav();var c2=q('#ldCrumb');if(c2)c2.textContent=TITLES[curScreen]}}
+    markNav();
+  }else{curApp=null;markNav()}
+  document.body.classList.remove('ld-drawer');
+};
+function openSigninMode(mode){
+  open('account');
+  if(mode==='up')setTimeout(function(){var b=q('.lx-signin-page [data-m="up"]');if(b)b.click()},30);
+}
+
+/* ---- games data ---- */
+var CURATED=['Slope','1v1.LOL','Drive Mad','Moto X3M','Vex 5','Retro Bowl','2048','Bob the Robber 2','Vex 7'];
+function byId(id){return catalog.filter(function(g){return g.id===id})[0]}
+function featuredOrder(list){
+  return list.slice().sort(function(a,b){
+    var ia=CURATED.indexOf(a.title),ib=CURATED.indexOf(b.title);
+    if(ia>-1||ib>-1)return (ia<0?99:ia)-(ib<0?99:ib);
+    return a.title.localeCompare(b.title,undefined,{numeric:true,sensitivity:'base'});
+  });
+}
+function gameCard(g){
+  var fav=favs.indexOf(g.id)>-1;
+  return '<article class="ld-game"><button class="cov" data-ld-game="'+ldEsc(g.id)+'" aria-label="Play '+ldEsc(g.title)+'">'
+    +'<span>'+ldEsc(g.title)+'</span>'+(g.thumb?'<img src="'+ldEsc(g.thumb)+'" alt="" loading="lazy" onerror="this.remove()">':'')
+    +'</button><div class="row"><div><h4>'+ldEsc(g.title)+'</h4><div class="cat">'+ldEsc(g.cat)+'</div></div>'
+    +'<button class="ld-fav'+(fav?' on':'')+'" data-ld-fav="'+ldEsc(g.id)+'" aria-label="Favorite '+ldEsc(g.title)+'" aria-pressed="'+fav+'">'+icon('heart')+'</button></div></article>';
+}
+function renderPopular(){
+  var el=q('#ldPopularGrid'); if(!el)return;
+  el.innerHTML=catLoaded?featuredOrder(catalog).slice(0,8).map(gameCard).join('')
+    :'<p style="color:var(--ld-muted)">Loading games…</p>';
+}
+function renderGames(){
+  var grid=q('#ldGamesGrid'),empty=q('#ldGamesEmpty'),count=q('#ldGameCount');
+  if(!grid)return;
+  var list=catalog.filter(function(g){
+    return (cat==='All'||g.cat===cat)
+      &&(!query||(g.title+' '+g.cat).toLowerCase().indexOf(query.toLowerCase())>-1);
+  });
+  if(sort==='featured')list=featuredOrder(list);
+  else if(sort==='az')list=list.slice().sort(function(a,b){return a.title.localeCompare(b.title,undefined,{numeric:true,sensitivity:'base'})});
+  else if(sort==='fav')list=list.filter(function(g){return favs.indexOf(g.id)>-1});
+  else if(sort==='recent')list=list.filter(function(g){return recent.indexOf(g.id)>-1})
+    .sort(function(a,b){return recent.indexOf(a.id)-recent.indexOf(b.id)});
+  grid.innerHTML=list.map(gameCard).join('');
+  grid.hidden=!list.length;
+  if(empty)empty.hidden=!!list.length||!catLoaded;
+  if(count)count.textContent=catLoaded?(list.length+' of '+catalog.length+' shown'):'';
+}
+function renderChips(){
+  var el=q('#ldChips'); if(!el)return;
+  var cats=['All'].concat(Array.from(new Set(catalog.map(function(g){return g.cat}))).sort());
+  el.innerHTML=cats.map(function(c){return '<button class="ld-chip'+(c===cat?' on':'')+'" data-ld-cat="'+ldEsc(c)+'">'+ldEsc(c)+'</button>'}).join('');
+}
+function renderStats(){
+  var g=q('#ldStatGames'); if(g)g.textContent=catLoaded?catalog.length:'—';
+  var gs=q('#ldStatGamesSub'); if(gs)gs.textContent=catLoaded?'Ready to play':'Loading catalog';
+  var r=q('#ldStatRecent'); if(r)r.textContent=recent.length;
+  var last=recent[0]&&byId(recent[0]);
+  var rs=q('#ldStatRecentSub'); if(rs)rs.textContent=last?('Last: '+last.title):'Nothing played yet';
+  var f=q('#ldStatFav'); if(f)f.textContent=favs.length;
+  var o=q('#ldStatOrbs'),os=q('#ldStatOrbsSub');
+  if(o&&os){
+    if(isUser()){o.textContent=orbsVal==null?'—':orbsVal.toLocaleString();os.textContent=orbsVal==null?'Loading balance':'Spend them in the Shop'}
+    else{o.textContent='—';os.innerHTML='<button data-ld-app="shop">Sign in</button> to see your balance'}
+  }
+}
+function renderFeatured(){
+  var el=q('#ldFeatured'); if(!el)return;
+  var g=(recent[0]&&byId(recent[0]))||catalog.filter(function(x){return x.title==='Slope'})[0]||featuredOrder(catalog)[0];
+  if(!g){el.innerHTML='<div class="info"><span class="ld-tag">featured</span><h3>Loading games…</h3></div>';return}
+  var isRecent=recent[0]===g.id;
+  el.innerHTML='<div class="cover"><span>'+ldEsc(g.title)+'</span>'+(g.thumb?'<img src="'+ldEsc(g.thumb)+'" alt="'+ldEsc(g.title)+' cover art" onerror="this.remove()">':'')+'</div>'
+    +'<div class="info"><span class="ld-tag">'+(isRecent?'continue playing':'featured')+'</span>'
+    +'<h3>'+ldEsc(g.title)+'</h3><div class="meta">'+ldEsc(g.cat)+'</div>'
+    +'<p class="desc">'+(isRecent?'Jump back in where you left off.':'A good place to start.')+'</p>'
+    +'<div class="acts"><button class="ld-btn p" data-ld-game="'+ldEsc(g.id)+'">'+icon('play')+'Play</button>'
+    +'<button class="ld-btn" data-ld-more="'+ldEsc(g.cat)+'">More like this</button></div></div>';
+}
+function renderAll(){renderPopular();renderGames();renderStats();renderFeatured()}
+if(typeof loadCatalog==='function'){
+  loadCatalog().then(function(list){
+    catalog=list||[];catLoaded=true;
+    favs=favs.filter(function(id){return byId(id)});saveFavs();
+    recent=recent.filter(function(id){return byId(id)});saveRecent();
+    renderChips();renderAll();
+  }).catch(function(){
+    var el=q('#ldPopularGrid'); if(el)el.innerHTML='<p style="color:var(--ld-muted)">Could not load the game list. Check your connection and reload.</p>';
+    var gs=q('#ldStatGamesSub'); if(gs)gs.textContent='Catalog unavailable';
+  });
+}
+var QUICK=[['browser','globe','Browser','Open a site'],['chat','chat','Chat','Servers and DMs'],
+ ['shop','store','Shop','Spend Orbs'],['ai','bot','Lumio AI','Ask anything'],
+ ['music','music','Music','Your library'],['manga','book','Manga','Keep reading']];
+q('#ldQuick').innerHTML=QUICK.map(function(x){
+  return '<button data-ld-app="'+x[0]+'"><span class="ld-tile">'+icon(x[1])+'</span><span>'+x[2]+'<small>'+x[3]+'</small></span></button>';
+}).join('');
+
+/* play: record recent + fullscreen default */
+if(typeof playGame==='function'){
+  var prevPlay=playGame;
+  playGame=function(g){
+    if(g&&g.id){recent=[g.id].concat(recent.filter(function(x){return x!==g.id})).slice(0,50);saveRecent()}
+    prevPlay(g);
+    var w=q('.win.lx-page');
+    if(w){curApp='game';var c=q('#ldCrumb');if(c)c.textContent=g.title;
+      var bk=w.querySelector('[data-bk]');
+      if(bk&&!bk.dataset.ldBack){bk.dataset.ldBack='1';var old=bk.onclick;bk.onclick=function(ev){if(old)old.call(bk,ev);curApp=null;markNav();var c2=q('#ldCrumb');if(c2)c2.textContent=TITLES[curScreen]}}
+      markNav();
+      if(S.fullscreen)setTimeout(function(){var f=w.querySelector('iframe');if(f&&f.requestFullscreen)f.requestFullscreen().catch(function(){})},120);
+    }
+    renderStats();renderFeatured();if(sort==='recent')renderGames();
+  };
+}
+function toggleFav(id){
+  var i=favs.indexOf(id),g=byId(id);
+  if(i>-1)favs.splice(i,1);else favs.push(id);
+  saveFavs();renderPopular();renderGames();renderStats();
+  if(typeof toast==='function'&&g)toast(i>-1?(g.title+' removed from favorites'):(g.title+' added to favorites'));
+}
+
+/* ---- settings ---- */
+function srow(ic,title,desc,ctl,cls){
+  return '<div class="ld-srow'+(cls?' '+cls:'')+'"><span class="ld-tile">'+icon(ic)+'</span><div class="tx"><h4>'+title+'</h4>'+(desc?'<p>'+desc+'</p>':'')+'</div>'+ctl+'</div>';
+}
+function sw(key,label){return '<button class="ld-switch" role="switch" aria-checked="'+!!S[key]+'" data-ld-setting="'+key+'" aria-label="'+label+'"><i></i></button>'}
+function renderSettings(){
+  var el=q('#ldSettingsBody'); if(!el)return;
+  var u=isUser(),name=u?AUTH.name:'Guest',ini=(name[0]||'G').toUpperCase();
+  var last=recent[0]&&byId(recent[0]);
+  el.innerHTML=
+  '<section class="ld-card"><div class="ld-profile"><span class="ld-av">'+ldEsc(ini)+'</span><div>'
+    +'<h3>'+ldEsc(name)+'</h3><p>'+(u?(AUTH.admin?'Admin account. Signed in across Chat, Shop and Lumio AI.':'Signed in across Chat, Shop and Lumio AI.')
+      :'Not signed in. Games work as Guest — Chat, Shop and Orbs need an account.')+'</p></div>'
+    +'<div class="acts">'+(u
+      ?'<button class="ld-btn" data-ld-app="account">Edit profile</button><button class="ld-btn" id="ldSetSignOut">Sign out</button>'
+      :'<button class="ld-btn" id="ldSetCreate">Create account</button><button class="ld-btn p" data-ld-app="account">Sign in</button>')
+    +'</div></div></section>'
+  +'<section class="ld-card"><div class="ld-ch"><div><h3>Appearance</h3><p>Applies to the whole site, not just this page.</p></div></div><div class="ld-srows">'
+    +srow('moon','Theme','Dark is the default.','<div class="ld-seg" id="ldThemeSeg"><button data-ld-theme="dark" class="'+(S.theme==='dark'?'on':'')+'">Dark</button><button data-ld-theme="light" class="'+(S.theme==='light'?'on':'')+'">Light</button></div>')
+    +srow('palette','Accent color','Active page, links and main buttons. Pink is the Lumio color.',
+      '<div class="ld-dots">'+ACCENTS.map(function(a){return '<button class="ld-dot'+(a.name===S.accent?' on':'')+'" data-ld-accent="'+a.name+'" aria-label="'+a.name+' accent"><i style="background:'+(S.theme==='light'?a.light:a.dark)+'"></i></button>'}).join('')+'</div>')
+    +srow('sun','Cover brightness','Game covers only.',
+      '<input type="range" id="ldBrightness" min="70" max="115" value="'+S.brightness+'" aria-label="Cover brightness"><span class="val" id="ldBrightnessVal">'+S.brightness+'%</span>')
+    +srow('motion','Reduce motion','Turns off transitions.',sw('calm','Reduce motion'))
+  +'</div></section>'
+  +'<section class="ld-card"><div class="ld-ch"><div><h3>Games</h3><p>What happens when you open a game.</p></div></div><div class="ld-srows">'
+    +srow('max','Fullscreen by default','Open every game fullscreen where the browser allows it.',sw('fullscreen','Fullscreen by default'))
+    +srow('tag','Show categories','The small label under each game name.',sw('tags','Show categories'))
+    +srow('clock','Recently played',recent.length?(recent.length+' game'+(recent.length>1?'s':'')+(last?'. Last: '+ldEsc(last.title):'')+'.'):'Nothing played yet.',
+      '<button class="ld-btn sm" id="ldClearRecent">Clear</button>')
+  +'</div></section>'
+  +'<section class="ld-card"><div class="ld-ch"><div><h3>Privacy &amp; data</h3><p>Your settings and favorites, in a file you keep.</p></div></div><div class="ld-srows">'
+    +srow('down','Export settings','Downloads a small JSON file.','<button class="ld-btn sm" id="ldExport">Export</button>')
+    +srow('up','Import settings','Restore from a file you exported.','<button class="ld-btn sm" id="ldImportBtn">Import</button><input type="file" id="ldImportFile" accept="application/json,.json" hidden>')
+    +srow('bot','Clear Lumio AI chats','Removes AI chats saved on this device.','<button class="ld-btn sm" id="ldClearAI">Clear</button>')
+    +srow('trash','Clear saved data','Favorites, recently played and dashboard settings go back to default. Your account is not touched.','<button class="ld-btn sm danger" id="ldClearAll">Clear data</button>','danger')
+    +srow('trash','Reset everything','Clears all Lumio settings saved in this browser and reloads.','<button class="ld-btn sm danger" id="ldReset">Reset</button>','danger')
+  +'</div></section>'
+  +'<section class="ld-card"><div class="ld-ch"><div><h3>About</h3><p>riseboosts.com</p></div></div><div class="ld-srows">'
+    +srow('info','Lumio','Games, browser, chat and shop in one place.','<span class="val">web</span>')
+  +'</div><div class="ld-ch" style="margin:20px 0 8px"><div><h3 style="font-size:14.5px">Shortcuts</h3></div></div>'
+  +'<div class="ld-keys"><div><kbd>/</kbd> Search games</div><div><kbd>G</kbd> Games</div>'
+  +'<div><kbd>O</kbd> Overview</div><div><kbd>S</kbd> Settings</div>'
+  +'<div><kbd>Ctrl or Cmd + K</kbd> Search apps</div><div><kbd>Esc</kbd> Close app or menu</div></div></section>';
+  var so=q('#ldSetSignOut'); if(so)so.onclick=function(){signOut()};
+  var cr=q('#ldSetCreate'); if(cr)cr.onclick=function(){openSigninMode('up')};
+  var br=q('#ldBrightness');
+  if(br)br.oninput=function(){S.brightness=+this.value;saveS();applyLook();q('#ldBrightnessVal').textContent=this.value+'%'};
+  var clr=q('#ldClearRecent');
+  if(clr)clr.onclick=function(){
+    if(!recent.length){if(typeof toast==='function')toast('Recently played is already empty.');return}
+    recent=[];saveRecent();renderAll();renderSettings();if(typeof toast==='function')toast('Recently played cleared.');
+  };
+  var ex=q('#ldExport');
+  if(ex)ex.onclick=function(){
+    var data={theme:S.theme,accent:S.accent,brightness:S.brightness,reduceMotion:S.calm,
+      fullscreenByDefault:S.fullscreen,showCategories:S.tags,favorites:favs.slice(),recentlyPlayed:recent.slice()};
+    var a=document.createElement('a');
+    a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
+    a.download='lumio-settings.json';document.body.appendChild(a);a.click();a.remove();
+    setTimeout(function(){URL.revokeObjectURL(a.href)},500);
+    if(typeof toast==='function')toast('Settings exported.');
+  };
+  var ib=q('#ldImportBtn'),imp=q('#ldImportFile');
+  if(ib&&imp){ib.onclick=function(){imp.click()};
+    imp.onchange=function(){
+      var f=this.files[0]; if(!f)return;
+      f.text().then(function(t){
+        var d=JSON.parse(t); if(!d||typeof d!=='object'||Array.isArray(d))throw new Error('bad');
+        if(d.theme)S.theme=d.theme==='light'?'light':'dark';
+        if(ACCENTS.some(function(a){return a.name===d.accent}))S.accent=d.accent;
+        if(typeof d.brightness==='number')S.brightness=Math.max(70,Math.min(115,d.brightness));
+        if(typeof d.reduceMotion==='boolean')S.calm=d.reduceMotion;
+        if(typeof d.fullscreenByDefault==='boolean')S.fullscreen=d.fullscreenByDefault;
+        if(typeof d.showCategories==='boolean')S.tags=d.showCategories;
+        if(Array.isArray(d.favorites))favs=d.favorites.filter(function(id){return typeof id==='string'&&(!catLoaded||byId(id))});
+        if(Array.isArray(d.recentlyPlayed))recent=d.recentlyPlayed.filter(function(id){return typeof id==='string'&&(!catLoaded||byId(id))});
+        saveS();saveFavs();saveRecent();applyLook();renderAll();renderSettings();
+        if(typeof toast==='function')toast('Settings imported.');
+      }).catch(function(){if(typeof toast==='function')toast('That file could not be read as Lumio settings.')});
+      this.value='';
+    };}
+  var cai=q('#ldClearAI');
+  if(cai)cai.onclick=function(){
+    var n=0;try{Object.keys(localStorage).forEach(function(k){if(k.indexOf('lumio_ai:')===0){localStorage.removeItem(k);n++}})}catch(e){}
+    if(typeof toast==='function')toast(n?'Lumio AI chats cleared':'No saved Lumio AI chats');
+  };
+  var ca=q('#ldClearAll');
+  if(ca)ca.onclick=function(){
+    if(!confirm('Clear favorites, recently played and dashboard settings on this device? Your account and Orbs are not touched.'))return;
+    favs=[];recent=[];S={theme:'dark',accent:'Pink',brightness:100,calm:false,fullscreen:false,tags:true};
+    saveS();saveFavs();saveRecent();applyLook();renderAll();renderSettings();
+    if(typeof toast==='function')toast('Saved data cleared. Back to default.');
+  };
+  var rs=q('#ldReset');
+  if(rs)rs.onclick=function(){
+    if(confirm('Reset all Lumio settings saved in this browser?')){
+      try{localStorage.removeItem('drift');localStorage.removeItem('lumio_dash')}catch(e){}
+      location.reload();
+    }
+  };
+}
+
+/* ---- events ---- */
+document.addEventListener('click',function(e){
+  var t=e.target;
+  var fav=t.closest&&t.closest('[data-ld-fav]');
+  if(fav){e.stopPropagation();toggleFav(fav.dataset.ldFav);return}
+  var gm=t.closest&&t.closest('[data-ld-game]');
+  if(gm){var g=byId(gm.dataset.ldGame);if(g)playGame(g);return}
+  var more=t.closest&&t.closest('[data-ld-more]');
+  if(more){cat=more.dataset.ldMore;renderChips();renderGames();go('games');return}
+  var goB=t.closest&&t.closest('[data-ld-go]');
+  if(goB&&q('#ldShell').contains(goB)){go(goB.dataset.ldGo);return}
+  var appB=t.closest&&t.closest('[data-ld-app]');
+  if(appB&&q('#ldShell').contains(appB)){open(appB.dataset.ldApp);return}
+  var chip=t.closest&&t.closest('[data-ld-cat]');
+  if(chip){cat=chip.dataset.ldCat;renderChips();renderGames();return}
+  var srt=t.closest&&t.closest('[data-ld-sort]');
+  if(srt){sort=srt.dataset.ldSort;qa('#ldSortSeg button').forEach(function(b){b.classList.toggle('on',b===srt)});renderGames();return}
+  var th=t.closest&&t.closest('[data-ld-theme]');
+  if(th){S.theme=th.dataset.ldTheme;saveS();applyLook();renderSettings();return}
+  var ac=t.closest&&t.closest('[data-ld-accent]');
+  if(ac){S.accent=ac.dataset.ldAccent;saveS();applyLook();renderSettings();return}
+  var swB=t.closest&&t.closest('[data-ld-setting]');
+  if(swB){var k=swB.dataset.ldSetting;S[k]=!S[k];saveS();applyLook();renderSettings();return}
+});
+q('#ldDrawerOpen').onclick=function(){document.body.classList.add('ld-drawer');this.setAttribute('aria-expanded','true')};
+q('#ldDrawerClose').onclick=q('#ldScrim').onclick=function(){document.body.classList.remove('ld-drawer')};
+q('#ldTabSearch').onclick=function(){go('games');setTimeout(function(){q('#ldGameSearch').focus()},60)};
+q('#ldThemeBtn').onclick=function(){S.theme=S.theme==='dark'?'light':'dark';saveS();applyLook();renderSettings()};
+q('#ldPaletteBtn').onclick=function(){document.body.classList.remove('ld-drawer');if(typeof spOpen==='function')spOpen()};
+q('#ldPsel').onclick=function(){open('account')};
+q('#ldTopAccount').onclick=function(){open('account')};
+function setQuery(v,from){
+  query=v;
+  if(from!=='game')q('#ldGameSearch').value=v;
+  if(from!=='top')q('#ldTopSearch').value=v;
+  renderGames();
+}
+q('#ldGameSearch').addEventListener('input',function(){setQuery(this.value,'game')});
+q('#ldTopSearch').addEventListener('input',function(){if(curScreen!=='games'||curApp)go('games');setQuery(this.value,'top')});
+q('#ldClearFilter').onclick=function(){cat='All';sort='featured';
+  qa('#ldSortSeg button').forEach(function(b,i){b.classList.toggle('on',i===0)});
+  renderChips();setQuery('')};
+document.addEventListener('keydown',function(e){
+  var ae=document.activeElement,typing=ae&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName);
+  if(e.key==='Escape'){
+    if(document.body.classList.contains('ld-drawer')){document.body.classList.remove('ld-drawer');return}
+    var sp=q('#sp'); if(sp&&sp.classList.contains('on'))return;
+    var w=q('.win.lx-page');
+    if(w){var bk=w.querySelector('[data-bk]');if(bk){bk.click();return}w.remove();curApp=null;markNav();return}
+    if(typing)ae.blur();
+    return;
+  }
+  if(typing||e.metaKey||e.ctrlKey||e.altKey)return;
+  if(e.key==='/'){e.preventDefault();go('games');setTimeout(function(){q('#ldGameSearch').focus()},40)}
+  else if(e.key==='g'||e.key==='G')go('games');
+  else if(e.key==='o'||e.key==='O')go('overview');
+  else if(e.key==='s'||e.key==='S')go('settings');
+});
+
+/* boot */
+document.body.classList.remove('lh-on');
+syncUser();renderChips();renderAll();renderSettings();markNav();
+}catch(e){if(window.console)console.warn('Lumio dashboard layer skipped',e)}})();
+</script>
+
 </body></html>
